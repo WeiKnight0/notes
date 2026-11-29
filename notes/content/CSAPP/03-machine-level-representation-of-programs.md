@@ -38,6 +38,8 @@ x86 经历了从 16 位到 IA32，再到 x86-64 的演进。为了兼容已有�
 
 **机器代码把内存看成按字节寻址的数组**。C 语言中的数组、结构体等对象，在机器代码中由连续的字节表示；访问这些对象时，需要根据地址找到相应的字节。
 
+## 1.3 代码示例
+
 例如，`multstore` 调用 `mult2`，将返回值写入 `dest` 指向的位置。
 
 ```c
@@ -63,9 +65,11 @@ multstore:
 
 汇编中的每条指令对应一个基本操作：这里先保存 `dest`，调用 `mult2`，再把返回结果写回内存。C 代码中的局部变量名 `t` 不再出现在指令中。
 
+## 1.4 反汇编
+
 **反汇编器（Disassembler）根据机器码字节还原指令的文本表示**，不需要原始 C 源码或汇编文件。例如，`objdump -d mstore.o` 可以查看目标文件中的指令，输出依次列出指令地址、机器码字节和对应的汇编指令：
 
-```text
+```asm
 0:  53             push %rbx
 1:  48 89 d3       mov  %rdx,%rbx
 ```
@@ -180,11 +184,11 @@ x86-64 包含 **16 个存储 64 位值的通用目的寄存器**，用于保存�
 普通传送通常只修改目的所指定的字节。**`movl` 以寄存器为目的时，还会将该寄存器的高 4 字节清零**。以下指令依次执行，展示了不同传送宽度对 `%rax` 的影响。
 
 ```asm
-movabsq $0x0011223344556677, %rax  # rax = 0011223344556677
-movb $-1, %al                    # rax = 00112233445566ff
-movw $-1, %ax                    # rax = 001122334455ffff
-movl $-1, %eax                   # rax = 00000000ffffffff
-movq $-1, %rax                   # rax = ffffffffffffffff
+    movabsq $0x0011223344556677, %rax  # rax = 0011223344556677
+    movb $-1, %al                    # rax = 00112233445566ff
+    movw $-1, %ax                    # rax = 001122334455ffff
+    movl $-1, %eax                   # rax = 00000000ffffffff
+    movq $-1, %rax                   # rax = ffffffffffffffff
 ```
 
 ### 3.3.2 扩展传送
@@ -218,11 +222,11 @@ MOVS 类指令如下：
 例如，源字节 `0xaa` 的最高位为 1。下面依次比较普通传送、符号扩展和零扩展的结果。
 
 ```asm
-movabsq $0x0011223344556677, %rax
-movb $0xaa, %dl
-movb %dl, %al       # rax = 00112233445566aa
-movsbq %dl, %rax    # rax = ffffffffffffffaa
-movzbq %dl, %rax    # rax = 00000000000000aa
+    movabsq $0x0011223344556677, %rax
+    movb $0xaa, %dl
+    movb %dl, %al       # rax = 00112233445566aa
+    movsbq %dl, %rax    # rax = ffffffffffffffaa
+    movzbq %dl, %rax    # rax = 00000000000000aa
 ```
 
 `movb` 保留目的寄存器的其余字节，`movsbq` 将源字节的最高位复制到高 56 位，`movzbq` 将高 56 位全部填为 0。
@@ -264,8 +268,8 @@ x86-64 的程序栈位于内存中，并且**向低地址方向增长**。因此
 ![pushq 使栈指针减 8，并把源值写入新的栈顶](figures/chapter03/stack-push.png)
 
 ```asm
-subq $8, %rsp
-movq %rbp, (%rsp)
+    subq $8, %rsp
+    movq %rbp, (%rsp)
 ```
 
 弹出一个四字时，处理器先读取 `%rsp` 所指位置的值，再将 `%rsp` 加 8。因此，`popq %rax` 的作用等价于：
@@ -273,8 +277,8 @@ movq %rbp, (%rsp)
 ![popq 读出栈顶值并使栈指针加 8](figures/chapter03/stack-pop.png)
 
 ```asm
-movq (%rsp), %rax
-addq $8, %rsp
+    movq (%rsp), %rax
+    addq $8, %rsp
 ```
 
 例如，初始 `%rsp=0x108`、`%rax=0x123`。执行 `pushq %rax` 后，`%rsp=0x100`，地址 `0x100` 处保存 `0x123`；再执行 `popq %rdx`，`%rdx` 得到 `0x123`，`%rsp` 恢复为 `0x108`。弹出后，原内存字节仍保留，直到被后续写入覆盖。
@@ -553,14 +557,12 @@ comp:
 例如，下面的 `jmp .L1` 跳过了对地址 0 的内存访问，直接从标号 `.L1` 处的 `popq` 继续执行。
 
 ```asm
-movq $0, %rax
-jmp .L1
-movq (%rax), %rdx    # 被跳过，否则会访问空地址
+    movq $0, %rax
+    jmp .L1
+    movq (%rax), %rdx    # 被跳过，否则会访问空地址
 .L1:
-popq %rdx
+    popq %rdx
 ```
-
-### 5.3.1 直接跳转与间接跳转
 
 `jmp` 是无条件跳转，执行到它时一定会转移到目标位置。无条件跳转有两种形式：
 
@@ -586,26 +588,26 @@ popq %rdx
 | `jb` $Label$ | `jnae` $Label$ | `CF` | 低于（无符号 <） |
 | `jbe` $Label$ | `jna` $Label$ | <code>CF &#124; ZF</code> | 低于或相等（无符号 <=） |
 
-### 5.3.2 跳转指令的编码
+## 5.4 跳转指令的编码
 
 汇编代码使用标号表示目标，机器指令则必须编码目标地址。最常用的方式是 **PC 相对寻址（PC-relative）**：指令中保存的不是目标的绝对地址，而是目标地址与跳转指令之后那条指令地址之间的差。这个偏移量可以用 1、2 或 4 字节编码。另一种方式是在指令中用 4 字节直接给出绝对地址；汇编器和链接器会选择合适的编码。
 
 下面的代码包含一次前向跳转和一次后向跳转。
 
 ```asm
-movq %rdi, %rax
-jmp .L2
+    movq %rdi, %rax
+    jmp .L2
 .L3:
-sarq %rax
+    sarq %rax
 .L2:
-testq %rax, %rax
-jg .L3
-rep; ret
+    testq %rax, %rax
+    jg .L3
+    rep; ret
 ```
 
 目标文件中的反汇编结果如下。
 
-```text
+```asm
 0:  48 89 f8    mov %rdi,%rax
 3:  eb 03       jmp 8 <loop+0x8>
 5:  48 d1 f8    sar %rax
@@ -620,74 +622,204 @@ d:  f3 c3       repz retq
 
 示例末尾的 `repz retq` 中，`repz` 在这里不改变 `retq` 的返回行为，可以把它看作编译器为特定处理器加入的兼容性处理；它与本节的跳转目标计算无关。
 
-## 5.4 条件分支
+## 5.5 用条件控制来实现条件分支
 
-条件分支可以通过跳转选择执行路径，也可以通过条件传送选择结果。
+将 C 语言中的条件表达式和语句翻译成机器代码，最常用的方法是结合条件跳转和无条件跳转，用**控制的条件转移**选择执行路径。
 
-### 5.4.1 条件跳转
+下面的 `absdiff_se` 根据 `x<y` 计算两个数之差的绝对值。它还带有副作用：根据实际执行的分支，增加全局变量 `lt_cnt` 或 `ge_cnt`。
 
-下面的 `absdiff` 返回两个数之差的绝对值。这里假设所需差值可以由 `long` 表示。
+```c
+long lt_cnt = 0;
+long ge_cnt = 0;
+
+long absdiff_se(long x, long y) {
+    long result;
+    if (x < y) {
+        lt_cnt++;
+        result = y - x;
+    } else {
+        ge_cnt++;
+        result = x - y;
+    }
+    return result;
+}
+```
+
+GCC 生成汇编代码后，还可以把机器代码的控制结构重新写成 C 语言形式。下面的 `gotodiff_se` 与 `absdiff_se` 执行相同的计算，但使用了 C 语言的 `goto` 语句。`goto x_ge_y` 与汇编中的无条件跳转相似，会把控制转移到标号 `x_ge_y:`；`if (x >= y) goto x_ge_y` 则只在条件成立时执行这个跳转。
+
+日常程序中通常不建议使用 `goto`，因为它容易使代码难以阅读和调试。这里使用它，是为了构造与汇编程序控制流高度一致的 C 程序。**这种用 C 语言的标号和 `goto` 描述机器代码控制流的表示称为 goto 代码。**
+
+```c
+long gotodiff_se(long x, long y) {
+    long result;
+    if (x >= y)
+        goto x_ge_y;
+    lt_cnt++;
+    result = y - x;
+    return result;
+x_ge_y:
+    ge_cnt++;
+    result = x - y;
+    return result;
+}
+```
+
+对应的汇编代码具有相同的控制结构。
+
+```asm
+absdiff_se:
+    cmpq %rsi, %rdi          # 比较 x 和 y
+    jge .L2                  # x>=y 时跳到 x_ge_y
+    addq $1, lt_cnt(%rip)    # lt_cnt++
+    movq %rsi, %rax
+    subq %rdi, %rax          # result=y-x
+    ret
+.L2:
+    addq $1, ge_cnt(%rip)    # ge_cnt++
+    movq %rdi, %rax
+    subq %rsi, %rax          # result=x-y
+    ret
+```
+
+`cmpq %rsi,%rdi` 根据 $x-y$ 设置条件码。若 `x>=y`，`jge .L2` 跳到 `.L2`，增加 `ge_cnt` 并计算 `x-y`；若条件不成立，说明 `x<y`，程序不跳转，顺序增加 `lt_cnt` 并计算 `y-x`。两个代码块都以 `ret` 结束，因此执行完其中一个后函数立即返回，不需要再用无条件跳转越过另一个代码块。
+
+对于一般形式的 `if-else`：
+
+```c
+if (test_expr)
+    then_statement
+else
+    else_statement
+```
+
+其中 `test_expr` 是整数表达式，值为 0 时解释为假，非 0 时解释为真，`then_statement` 和 `else_statement` 只会执行一个。编译器可以把它组织成下面的控制流：先把测试结果保存为 `t`；当 `t` 为 0 时，条件跳转进入 `false` 代码块，否则顺序执行 `then_statement`；执行完真分支后，再无条件跳转到 `done`，从而跳过假分支。
+
+```c
+    t = test_expr;
+    if (!t)
+        goto false;
+    then_statement;
+    goto done;
+false:
+    else_statement;
+done:
+```
+
+这段模板中的条件跳转负责选择分支，无条件跳转负责在执行完真分支后汇合到 `done`。这种方法只执行一个分支，因此即使分支包含内存访问、函数调用或修改程序状态等副作用，也能保持 C 程序规定的行为。
+
+## 5.6 用条件传送来实现条件分支
+
+条件控制依赖测试结果改变指令流。另一种策略是**同时计算两个候选结果，再使用条件传送指令选择其中一个**。下面的 `absdiff` 没有修改全局计数器等副作用，因此可以采用这种方式。
 
 ```c
 long absdiff(long x, long y) {
-    if (x > y)
-        return x - y;
+    long result;
+    if (x < y)
+        result = y - x;
     else
-        return y - x;
+        result = x - y;
+    return result;
 }
 ```
 
-可以先把它写成接近汇编的控制流形式。
+下面的等价 C 代码更直接地表示条件传送的计算过程：先得到 `y-x` 和 `x-y`，再根据 `x>=y` 决定是否用后者替换前者。
 
 ```c
-long absdiff_goto(long x, long y) {
-    if (x <= y)
-        goto Else;
-    return x - y;
-Else:
-    return y - x;
+long cmovdiff(long x, long y) {
+    long rval = y - x;
+    long eval = x - y;
+    long ntest = x >= y;
+    if (ntest)
+        rval = eval;
+    return rval;
 }
 ```
 
-对应的分支汇编在比较后只执行其中一条计算路径。
-
 ```asm
 absdiff:
-    cmpq %rsi, %rdi
-    jle .Lelse
-    movq %rdi, %rax
-    subq %rsi, %rax       # x-y
-    ret
-.Lelse:
     movq %rsi, %rax
-    subq %rdi, %rax       # y-x
+    subq %rdi, %rax       # rval=y-x
+    movq %rdi, %rdx
+    subq %rsi, %rdx       # eval=x-y
+    cmpq %rsi, %rdi       # 比较 x 和 y
+    cmovge %rdx, %rax     # x>=y 时 rval=eval
     ret
 ```
 
-### 5.4.2 条件传送
+`cmovge` 在条件成立时把源寄存器 `%rdx` 的值复制到目的寄存器 `%rax`，条件不成立时保持 `%rax` 不变。无论测试结果如何，前面的两次减法都会执行，控制流不会因数据而改变。
 
-**条件传送先计算候选结果，再根据条件选择其中一个**。`cmovcc S,D` 的源可以是寄存器或内存，目的必须是寄存器；条件成立时，源值才写入目的。下面的实现先计算两个差值，再选择返回值。
+条件传送指令的用途为：**条件成立时，指令把源操作数 $S$ 的值复制到目的寄存器 $R$，即 $R \leftarrow S$；条件不成立时，不进行复制，$R$ 保持原值。** 源 $S$ 可以是寄存器或内存位置，目的 $R$ 必须是寄存器。源和目的可以是 2、4 或 8 字节，不支持单字节条件传送。汇编器可以根据目的寄存器的名称推断操作数宽度，因此不同宽度使用相同的指令名。
 
-```asm
-absdiff:
-    movq %rdi, %rax
-    subq %rsi, %rax       # 候选结果 x-y
-    movq %rsi, %rdx
-    subq %rdi, %rdx       # 候选结果 y-x
-    cmpq %rsi, %rdi
-    cmovle %rdx, %rax     # x<=y 时选 y-x
-    ret
+| 指令 | 同义名 | 传送条件 | 说明 |
+| --- | --- | --- | --- |
+| `cmove` $S,R$ | `cmovz` $S,R$ | `ZF` | 相等／零 |
+| `cmovne` $S,R$ | `cmovnz` $S,R$ | `~ZF` | 不相等／非零 |
+| `cmovs` $S,R$ |  | `SF` | 负数 |
+| `cmovns` $S,R$ |  | `~SF` | 非负数 |
+| `cmovg` $S,R$ | `cmovnle` $S,R$ | `~(SF ^ OF) & ~ZF` | 大于（有符号 >） |
+| `cmovge` $S,R$ | `cmovnl` $S,R$ | `~(SF ^ OF)` | 大于或等于（有符号 >=） |
+| `cmovl` $S,R$ | `cmovnge` $S,R$ | `SF ^ OF` | 小于（有符号 <） |
+| `cmovle` $S,R$ | `cmovng` $S,R$ | <code>(SF ^ OF) &#124; ZF</code> | 小于或等于（有符号 <=） |
+| `cmova` $S,R$ | `cmovnbe` $S,R$ | `~CF & ~ZF` | 超过（无符号 >） |
+| `cmovae` $S,R$ | `cmovnb` $S,R$ | `~CF` | 超过或相等（无符号 >=） |
+| `cmovb` $S,R$ | `cmovnae` $S,R$ | `CF` | 低于（无符号 <） |
+| `cmovbe` $S,R$ | `cmovna` $S,R$ | <code>CF &#124; ZF</code> | 低于或相等（无符号 <=） |
+
+现代处理器通过流水线重叠多条指令的不同执行阶段。遇到条件跳转时，处理器必须预测接下来执行哪个分支；预测错误后，需要丢弃错误路径上已经完成的工作，再从正确位置重新填充流水线。一次错误预测通常会浪费约 15～30 个时钟周期。在 Haswell 处理器的一组测试中，可预测分支每次调用约需 8 个周期，随机分支平均约需 17.5 个周期，由此可估计一次错误预测的代价约为 19 个周期；条件传送版本则稳定在约 8 个周期。
+
+条件传送不要求处理器预测测试结果。处理器读取源值并检查条件码，条件成立时更新目的寄存器，否则保持目的寄存器不变。不过，它只能用于两个候选表达式都可以安全求值的情况。对于一般的条件表达式：
+
+```c
+v = test_expr ? then_expr : else_expr;
 ```
 
-例如，`x=3,y=8` 时，两个候选寄存器分别保存 `-5` 和 `5`，`cmovle` 最终把 5 写入 `%rax`。两项候选计算都会执行。处理器会预测条件分支的执行方向，预测错误时需要丢弃错误路径上的工作；条件传送可以避免这种代价，但会增加计算候选结果的工作。
+条件控制只计算实际选择的表达式，而条件传送需要采用下面的结构，同时计算两个候选值。
 
-因此，条件传送适合简单且可安全求值的候选表达式。`p ? *p : 0` 在 `p` 为空时必须跳过解引用，不能先无条件读取 `*p`。同样，若候选计算代价很高，或会修改变量、调用有副作用的函数，就需要检查同时求值是否改变程序行为。
+```c
+    v = then_expr;
+    ve = else_expr;
+    t = test_expr;
+    if (!t)
+        v = ve;
+```
 
-## 5.5 循环
+如果任一候选表达式可能出错或产生副作用，就不能这样转换。例如：
 
-### 5.5.1 `do-while` 循环
+```c
+long cread(long *xp) {
+    return xp ? *xp : 0;
+}
+```
 
-循环在机器级表现为一段循环体和回到该循环体的跳转。`do-while` 先执行循环体，再检查是否继续，适合直接组织成尾部条件跳转。
+若先无条件读取 `*xp`，即使随后根据 `xp==0` 选择 0，也可能已经解引用了空指针。因此，这个函数必须用条件跳转跳过非法的内存访问。前面的 `absdiff_se` 也不能改用条件传送，因为两个分支分别修改 `lt_cnt` 和 `ge_cnt`，同时执行会改变程序行为。
+
+即使两个表达式都能安全求值，条件传送也不一定更快。如果某个候选结果的计算代价很高，同时计算两边会浪费大量工作。编译器需要在额外计算的开销与分支预测失败的代价之间权衡，通常只在两个候选表达式都较容易计算时使用条件传送。
+
+## 5.7 循环
+
+C 语言提供 `do-while`、`while` 和 `for` 三种循环。汇编语言没有与它们直接对应的循环指令，编译器使用条件测试和跳转组合出相同的控制流。三种循环最终都会被转换成包含标号和条件跳转的 goto 代码。
+
+### 5.7.1 `do-while` 循环
+
+`do-while` 的通用形式为：
+
+```c
+do
+    body_statement
+while (test_expr);
+```
+
+程序先执行 `body_statement`，再计算 `test_expr`。测试结果非 0 时返回循环开头，结果为 0 时退出，因此循环体至少执行一次。它可以直接翻译成下面的 goto 代码：
+
+```c
+loop:
+    body_statement;
+    t = test_expr;
+    if (t)
+        goto loop;
+```
+
+每轮先执行循环体，再在尾部测试是否跳回 `loop`，所以这种结构只需要一个条件跳转。
 
 例如，`fact_do` 对正整数 `n` 计算阶乘，每轮将当前的 `n` 乘入结果，再将 `n` 减 1。
 
@@ -702,56 +834,190 @@ long fact_do(long n) {
 }
 ```
 
+对应的 goto 代码把循环体和尾部测试显式写出：
+
+```c
+long fact_do_goto(long n) {
+    long result = 1;
+loop:
+    result *= n;
+    n = n - 1;
+    if (n > 1)
+        goto loop;
+    return result;
+}
+```
+
 ```asm
 fact_do:
     movl $1, %eax
-.Lloop:
+.L2:
     imulq %rdi, %rax
     subq $1, %rdi
     cmpq $1, %rdi
-    jg .Lloop
-    ret
+    jg .L2
+    rep; ret
 ```
 
-`%rax` 保存 `result`，`%rdi` 保存 `n`。每轮在乘法和减法之后，用 `cmpq` 检查新的 `n`；大于 1 时回到循环体。这个版本在检查条件前就执行一次乘法，因此只用于正整数阶乘。
+`%rdi` 保存 `n`，`%rax` 初始化为 1 并保存 `result`。每轮在乘法和减法之后，用 `cmpq` 检查新的 `n`；`jg` 在 `n>1` 时跳回 `.L2`。这个版本在第一次测试前就执行循环体，因此只用于正整数阶乘。
 
-### 5.5.2 `while` 循环
+### 5.7.2 `while` 循环
 
-`while` 必须在第一次执行循环体之前检查条件。下面用 `Body` 表示循环体，`Test` 表示测试条件。可以先跳到判断位置，再由判断决定是否进入循环体。
+`while` 的通用形式为：
 
-```text
-goto test;
+```c
+while (test_expr)
+    body_statement
+```
+
+它与 `do-while` 的区别是：第一次执行 `body_statement` 之前就要计算 `test_expr`，所以循环体可能一次也不执行。GCC 主要使用两种方法完成初始测试。
+
+第一种翻译方法称为**跳转到中间（Jump to Middle）**。它先用无条件跳转到达循环末尾的测试位置，以此完成进入循环前的初始测试；测试成立时，再跳回循环体。
+
+```c
+    goto test;
 loop:
-    Body;
+    body_statement;
 test:
-    if (Test) goto loop;
+    t = test_expr;
+    if (t)
+        goto loop;
+```
+
+阶乘函数的 `while` 版本可以正确处理 `0!`，因为 `n<=1` 时初始测试失败，循环体不会执行。
+
+```c
+long fact_while(long n) {
+    long result = 1;
+    while (n > 1) {
+        result *= n;
+        n = n - 1;
+    }
+    return result;
+}
+```
+
+```c
+long fact_while_jm_goto(long n) {
+    long result = 1;
+    goto test;
+loop:
+    result *= n;
+    n = n - 1;
+test:
+    if (n > 1)
+        goto loop;
+    return result;
+}
+```
+
+```asm
+fact_while:
+    movl $1, %eax
+    jmp .L5
+.L6:
+    imulq %rdi, %rax
+    subq $1, %rdi
+.L5:
+    cmpq $1, %rdi
+    jg .L6
+    rep; ret
+```
+
+入口处的 `jmp .L5` 先执行测试。只有 `n>1` 时，`jg .L6` 才进入循环体；每轮结束后控制顺序落到 `.L5`，再次测试。
+
+第二种翻译方法称为 **Guarded-do**。它先用条件分支完成入口检查：初始条件不成立时直接跳到 `done`，条件成立时则把剩余循环转换为 `do-while`。转换后的中间形式为：
+
+```c
+    t = test_expr;
+    if (!t)
+        goto done;
+    do
+        body_statement;
+    while (test_expr);
 done:
 ```
 
-也可以先做一次入口检查，进入后采用 `do-while` 的尾部判断形式。
+再把其中的 `do-while` 翻译成 goto 代码：
 
-```text
-if (!Test) goto done;
+```c
+    t = test_expr;
+    if (!t)
+        goto done;
 loop:
-    Body;
-    if (Test) goto loop;
+    body_statement;
+    t = test_expr;
+    if (t)
+        goto loop;
 done:
 ```
 
-这两种形式分别称为**跳转到中间（Jump to Middle）**和**预先测试的 do-while（Guarded-Do）**。例如，将阶乘循环改为 `while (n>1)` 后，`n<=1` 时直接返回初始结果 1，不执行乘法。
+对阶乘函数采用 guarded-do，可以得到：
 
-### 5.5.3 `for` 循环
-
-`for (Init; Test; Update)` 先执行一次 `Init`，每轮判断 `Test`；条件成立时执行 `Body`，再执行 `Update`。对应的跳转形式如下，其中 `Body` 表示循环体。
-
-```text
-Init;
-goto test;
+```c
+long fact_while_gd_goto(long n) {
+    long result = 1;
+    if (n <= 1)
+        goto done;
 loop:
-    Body;
-    Update;
+    result *= n;
+    n = n - 1;
+    if (n != 1)
+        goto loop;
+done:
+    return result;
+}
+```
+
+入口测试保证只有 `n>1` 才进入循环。因此进入循环后，每轮把 `n` 减 1，继续条件 `n>1` 可以简化为 `n!=1`。这体现了 guarded-do 形式允许编译器利用入口测试进一步优化循环内部的测试。
+
+### 5.7.3 `for` 循环
+
+`for` 循环的通用形式为：
+
+```c
+for (init_expr; test_expr; update_expr)
+    body_statement
+```
+
+它的执行顺序是：先执行一次 `init_expr`；每轮先计算 `test_expr`，结果为 0 时退出；否则执行 `body_statement`，再执行 `update_expr`。除涉及 `continue` 的特殊情况外，它等价于下面的 `while` 循环：
+
+```c
+init_expr;
+while (test_expr) {
+    body_statement;
+    update_expr;
+}
+```
+
+编译器再按照 `while` 的两种翻译方法处理这个循环。跳转到中间形式为：
+
+```c
+    init_expr;
+    goto test;
+loop:
+    body_statement;
+    update_expr;
 test:
-    if (Test) goto loop;
+    t = test_expr;
+    if (t)
+        goto loop;
+```
+
+guarded-do 形式为：
+
+```c
+    init_expr;
+    t = test_expr;
+    if (!t)
+        goto done;
+loop:
+    body_statement;
+    update_expr;
+    t = test_expr;
+    if (t)
+        goto loop;
+done:
 ```
 
 例如，阶乘也可以从 2 开始逐项相乘。
@@ -766,157 +1032,273 @@ long fact_for(long n) {
 }
 ```
 
-这里初始化为 `i=2`，测试为 `i<=n`，循环体为 `result*=i`，更新为 `i++`。还原汇编中的循环时，也要分别找到这四部分。若循环体包含 `continue`，`for` 的执行会先经过更新表达式，再检查条件。
+这个循环的四个组成部分为：
 
-## 5.6 `switch` 语句
+- `init_expr`：`i=2`；
+- `test_expr`：`i<=n`；
+- `body_statement`：`result*=i`；
+- `update_expr`：`i++`。
 
-当分支较多、分支值分布较密集时，编译器可以把 `switch` 实现为**跳转表（Jump Table）**。表中每项保存一个代码块的目标地址，程序检查索引范围后，从表中取出地址并间接跳转。
+先将它改写为等价的 `while` 循环：
 
 ```c
-long switch_eg(long x, long y, long z) {
-    long w = 1;
-    switch (x) {
-    case 1:
-        w = y * z;
-        break;
-    case 2:
-        w = y / z;
-        /* 继续执行 case 3 */
-    case 3:
-        w += z;
-        break;
-    case 5:
-    case 6:
-        w -= z;
-        break;
-    default:
-        w = 2;
+long fact_for_while(long n) {
+    long i = 2;
+    long result = 1;
+    while (i <= n) {
+        result *= i;
+        i++;
     }
-    return w;
+    return result;
 }
 ```
 
-这个例子同时包含缺失的分支值、共享标签和贯穿执行。分析算术路径时，假设除数非零且运算结果在类型范围内。入口处 `x,y,z` 分别位于 `%rdi,%rsi,%rdx`。
+再采用跳转到中间形式，可以得到接近汇编结构的 goto 代码：
 
-```asm
-switch_eg:
-    movq %rdx, %rcx       # 保存 z，除法会使用 rdx
-    cmpq $6, %rdi
-    ja .Ldefault         # 无符号比较，负的 x 也会走默认分支
-    jmp *.Ltable(,%rdi,8)
+```c
+long fact_for_jm_goto(long n) {
+    long i = 2;
+    long result = 1;
+    goto test;
+loop:
+    result *= i;
+    i++;
+test:
+    if (i <= n)
+        goto loop;
+    return result;
+}
 ```
 
-`ja` 检查无符号大于。一个负的 64 位 `x` 按无符号解释时很大，因此也会被排除。只有 `0<=x<=6` 的索引进入表，每项地址占 8 字节。
-
 ```asm
-.Ltable:
-    .quad .Ldefault       # x=0
-    .quad .Lcase1         # x=1
-    .quad .Lcase2         # x=2
-    .quad .Lcase3         # x=3
-    .quad .Ldefault       # x=4
-    .quad .Lcase56        # x=5
-    .quad .Lcase56        # x=6
+fact_for:
+    movl $1, %eax
+    movl $2, %edx
+    jmp .L8
+.L9:
+    imulq %rdx, %rax
+    addq $1, %rdx
+.L8:
+    cmpq %rdi, %rdx
+    jle .L9
+    rep; ret
 ```
 
-下面的图展示表项与代码块的关系。多个表项可以指向同一个块，一个代码块也可以继续流入公共后续块。
+`%rax` 保存 `result`，`%rdx` 保存 `i`。初始化完成后先跳到 `.L8` 测试 `i<=n`；条件成立时执行乘法和自增，再回到测试位置。还原汇编中的 `for` 循环时，也要分别找出初始化、测试、循环体和更新四部分。
+
+三种 C 循环最终都通过条件测试和跳转实现。`do-while` 天然对应尾部测试；`while` 和 `for` 还需要用跳转到中间或 guarded-do 完成第一次测试。
+
+## 5.8 `switch` 语句
+
+`switch` 语句根据一个整数索引值进行多重分支，适合处理具有多种可能结果的测试。当分支数量较多、分支值的分布又比较密集时，GCC 通常使用**跳转表（Jump Table）**实现 `switch`。跳转表是一个由代码地址组成的数组：索引值确定要读取的表项，表项中的地址确定接下来执行哪个代码块。因此，无论表中有多少个分支，程序都只需进行一次表项访问和一次间接跳转，执行时间不会随 `case` 数量线性增长。
+
+下面的函数包含不连续的分支值、多个 `case` 共享同一段代码，以及一个分支继续执行下一个分支的情况。
+
+```c
+void switch_eg(long x, long n, long *dest) {
+    long val = x;
+    switch (n) {
+    case 100:
+        val *= 13;
+        break;
+    case 102:
+        val += 10;
+        /* Fall through */
+    case 103:
+        val += 11;
+        break;
+    case 104:
+    case 106:
+        val *= val;
+        break;
+    default:
+        val = 0;
+    }
+    *dest = val;
+}
+```
+
+`n` 的有效分支值分布在 100～106 之间。编译器先计算 `index = n - 100`，把这一范围转换为 0～6，再用 `index` 访问跳转表。下面的扩展 C 代码明确写出了这个过程；其中，`&&loc_A` 表示代码标号 `loc_A` 的地址，`goto *jt[index]` 根据表项中保存的地址跳转。这种**计算 `goto`（Computed Goto）**是 GCC 对 C 语言的扩展。
+
+```c
+void switch_eg_impl(long x, long n, long *dest) {
+    static void *jt[7] = {
+        &&loc_A, &&loc_def, &&loc_B, &&loc_C,
+        &&loc_D, &&loc_def, &&loc_D
+    };
+    unsigned long index = n - 100;
+    long val;
+
+    if (index > 6)
+        goto loc_def;
+    goto *jt[index];
+
+loc_A:                     /* case 100 */
+    val = x * 13;
+    goto done;
+loc_B:                     /* case 102 */
+    x = x + 10;
+                            /* Fall through */
+loc_C:                     /* case 103 */
+    val = x + 11;
+    goto done;
+loc_D:                     /* case 104, 106 */
+    val = x * x;
+    goto done;
+loc_def:                   /* default */
+    val = 0;
+done:
+    *dest = val;
+}
+```
+
+这里将 `index` 声明为无符号数，可以用一次 `index > 6` 同时排除两类无效值：大于 106 的 `n` 会得到大于 6 的索引，小于 100 的 `n` 在无符号表示下则会成为很大的正数。两者都进入默认分支。
+
+下面的图展示了 `switch`、跳转表和各个代码块之间的关系。多个表项可以指向同一个代码块，一个代码块也可以不经跳转而继续执行紧随其后的代码块。
 
 ![跳转表中的目标地址与代码块](figures/chapter03/jump-table.png)
 
-`jmp .Ldefault` 直接指定代码位置，`jmp *.Ltable(,%rdi,8)` 则先访问表项，再以读出的地址作为目标。跳转前的范围检查保证只访问有效表项。
-
-`case 2` 与 `case 3` 的处理体现了贯穿执行。
+对应的汇编代码将 `x`、`n` 和 `dest` 分别保存在 `%rdi`、`%rsi` 和 `%rdx` 中：
 
 ```asm
-.Lcase2:
-    movq %rsi, %rax       # y
-    cqto                  # 将 rax 符号扩展到 rdx:rax
-    idivq %rcx            # rax=y/z，rdx 为余数
-    jmp .Lmerge
-.Lcase3:
-    movl $1, %eax         # 直接进入 case 3 时 w=1
-.Lmerge:
-    addq %rcx, %rax       # w+=z
+switch_eg:
+    subq $100, %rsi                 # index = n - 100
+    cmpq $6, %rsi
+    ja .L8                          # index > 6，转到 default
+    jmp *.L4(,%rsi,8)               # 跳转到 jt[index]
+.L3:                                # case 100
+    leaq (%rdi,%rdi,2), %rax
+    leaq (%rdi,%rax,4), %rdi        # val = 13 * x
+    jmp .L2
+.L5:                                # case 102
+    addq $10, %rdi                  # x = x + 10
+.L6:                                # case 103
+    addq $11, %rdi                  # val = x + 11
+    jmp .L2
+.L7:                                # case 104, 106
+    imulq %rdi, %rdi                # val = x * x
+    jmp .L2
+.L8:                                # default
+    movl $0, %edi                   # val = 0
+.L2:
+    movq %rdi, (%rdx)               # *dest = val
     ret
 ```
 
-`idivq` 把 `%rdx:%rax` 组成的有符号 128 位数除以操作数，商写入 `%rax`，余数写入 `%rdx`。`cqto` 通过复制 `%rax` 的符号位准备高半部，参数 `z` 因此提前移入 `%rcx`。
+`jmp *.L4(,%rsi,8)` 是间接跳转。内存地址 `.L4 + 8 * index` 指向跳转表中的一个表项，每个表项占 8 字节；处理器先从该表项读出代码地址，再跳转到这个地址。跳转前的无符号比较保证 `index` 位于 0～6 之间，不会访问跳转表之外的内存。
 
-从 `case 2` 进入时，先得到 `y/z`，再跳到公共的加法。从 `case 3` 进入时，先设置 `w=1`，再执行同一条加法。其余代码块分别计算 `y*z`、`1-z` 或返回 2。源码中的 `w=1` 因而可以在实际需要的代码块内才赋值。
+跳转表存放在目标文件的只读数据段 `.rodata` 中，`.quad` 为每个表项分配 8 字节并填入相应代码标号的地址：
+
+```asm
+    .section .rodata
+    .align 8
+.L4:
+    .quad .L3                       # index 0，case 100
+    .quad .L8                       # index 1，case 101：default
+    .quad .L5                       # index 2，case 102
+    .quad .L6                       # index 3，case 103
+    .quad .L7                       # index 4，case 104
+    .quad .L8                       # index 5，case 105：default
+    .quad .L7                       # index 6，case 106
+```
+
+跳转表直接反映了各个分支之间的关系：缺失的 `case 101` 和 `case 105` 都指向默认代码块 `.L8`；`case 104` 和 `case 106` 共用代码，因此两个表项都指向 `.L7`。`case 102` 对应的 `.L5` 末尾没有跳转指令，执行完 `x += 10` 后会继续进入紧随其后的 `.L6`，从而实现源码中没有 `break` 的贯穿执行。这样，程序只需一次跳转表访问，就能在五个不同的代码位置之间进行选择。
 
 
-# 6. 过程调用
+# 6. 过程
 
 ## 6.1 过程调用的基本机制
 
-**过程是封装一段功能的代码，可以接收参数并返回结果**，C 语言中的函数就是过程的一种形式。过程调用涉及控制传递、数据传递和局部存储。调用方要进入另一个函数，并在它结束后继续执行。被调用函数要取得参数、生成返回值，同时为自己的临时数据找到存放位置。
+**过程（Procedure）是对代码的封装**：调用者通过一组参数指定输入，过程完成相应的功能，并可以返回一个值。函数、方法和子例程都是过程的不同形式。过程隐藏了功能的具体实现，只通过接口说明它需要哪些值，以及会产生什么结果。
 
-**调用约定**规定参数放在哪些寄存器中、哪些值需要保留，以及栈如何对齐，使调用方和被调用方能够配合。
+假设过程 P 调用过程 Q，Q 执行完后再返回 P。机器必须完成以下工作：
 
-函数可能再次调用其他函数，也可能递归调用自身。每个尚未结束的调用都需要保留恢复执行所需的状态。后调用的函数先返回，这种生命周期与后进先出的栈结构一致。
+1. **传递控制**：进入 Q 时，将程序计数器设置为 Q 的起始地址；Q 返回时，回到 P 中紧随调用之后的位置。
+2. **传递数据**：P 将参数交给 Q，Q 将返回值交回 P。
+3. **分配和释放内存**：Q 根据需要为局部数据分配存储空间，并在返回前释放这些空间。
+
+x86-64 通过专门的调用和返回指令，以及一套寄存器和栈的使用约定实现这些机制。为了降低过程调用的开销，一个过程只使用自己实际需要的机制：不需要栈上存储的过程不会建立栈帧，不需要保存的寄存器也不会被保存。下面依次介绍运行时栈、控制转移和参数传递。
 
 ## 6.2 运行时栈
 
-当过程 P 调用 Q 时，P 暂停执行，Q 可以在栈顶继续分配自己的存储；Q 返回时，再释放这些空间。这种分配和释放顺序与栈的后进先出规则一致。
+过程调用适合使用栈管理存储空间。P 调用 Q 时，P 以及调用链中更早的过程都会暂时停止；Q 只需为自己的局部数据和后续调用分配空间。Q 返回后，它分配的空间便不再需要，可以按与分配相反的顺序释放。这正好符合栈的后进先出规则。
 
-`%rsp` 指向当前栈顶。除了用 `pushq`、`popq` 保存和恢复值，还可以用 `subq $N,%rsp` 一次分配局部空间，返回前用 `addq $N,%rsp` 释放。函数只分配自己需要的部分；局部值能放在寄存器中、且不调用其他函数的过程，可能不需要分配栈帧。
+x86-64 的栈向低地址方向增长，`%rsp` 指向栈顶。`pushq` 和 `popq` 可以在栈顶存入和取出数据；将 `%rsp` 减小一定的值可以分配一块未初始化的栈空间，将 `%rsp` 增大相同的值则释放这块空间。
 
-### 6.2.1 栈帧
+一个过程在栈上使用的存储区域称为**栈帧（Stack Frame）**。当前正在执行的过程的栈帧总在栈顶。P 调用 Q 时，`call` 会将返回地址压入栈中，记录 Q 返回后应从 P 的哪个位置继续执行；这个返回地址保存的是 P 的状态，因此可以看作 P 的栈帧的一部分。随后，Q 可以继续降低 `%rsp`，为自己的栈帧分配空间。
 
-一次函数调用使用的局部栈存储称为**栈帧（Stack Frame）**。它可以包含局部变量、保存的寄存器和为后续调用准备的栈参数。下面的图展示这些部分之间的关系，其中帧指针和参数准备区域均按需要使用。
+Q 的栈帧可以包含保存的寄存器、局部变量，以及调用其他过程时用于放置额外参数的**参数构造区**。如果 Q 的整数或指针参数超过 6 个，P 还要在自己的栈帧中存放第 7 个及以后的参数。下面的图展示了这些区域之间的关系。
 
 ![调用方、被调用方与栈帧中的数据](figures/chapter03/stack-frame.png)
 
-图中的 `%rbp` 可以作为相对稳定的帧指针，也可以按调用约定保存后用作通用寄存器。函数并不一定包含图中所有区域，能放在寄存器中的局部值也不一定占用栈槽。
+图中给出的是通用结构，并非每个过程都会使用所有区域。x86-64 只分配实际需要的部分：如果参数都能通过寄存器传递，局部变量也能保存在寄存器中，某些区域就可以省略；如果一个过程既不需要栈上局部存储，也不调用其他过程，它甚至可以完全不建立栈帧。这种不再调用其他过程的函数称为**叶子过程（Leaf Procedure）**。
 
-在本章使用的调用约定中，执行 `call` 前 `%rsp` 应按 16 字节对齐。压入 8 字节返回地址后，被调用函数入口处的 `%rsp+8` 按 16 字节对齐。因此，分配局部空间时还要把已压入的数据与对齐空间一起计算。
+## 6.3 转移控制
 
-## 6.3 控制权传递
+P 调用 Q 时，程序计数器必须被设置为 Q 的起始地址；Q 返回时，程序计数器必须恢复为 P 中紧随调用指令之后的地址。x86-64 使用 `call` 和 `ret` 完成这一过程。
 
-`call` 先把紧随调用指令之后的指令地址压栈，再转移到目标函数。这个保存的地址称为**返回地址（Return Address）**。`ret` 从栈顶取出返回地址，把栈指针增加 8，并跳到取出的地址。
+| 指令 | 作用 |
+| --- | --- |
+| `call Label` | 直接调用标号指定的过程 |
+| `call *Operand` | 从寄存器或内存操作数取得目标地址，间接调用过程 |
+| `ret` | 从过程调用中返回 |
 
-下面的 `multstore` 调用乘法函数 `mult2`，再把乘积存入 `dest`。
+`call` 将紧随调用指令之后的指令地址 A 压入栈中，再把程序计数器设置为被调用过程的起始地址。A 称为**返回地址（Return Address）**。`ret` 从栈顶弹出地址 A，并将程序计数器设置为 A，于是调用者从 `call` 后面的指令继续执行。反汇编结果可能将这两条指令写成 `callq` 和 `retq`；在 x86-64 汇编中，这两组名称可以互换。
 
-```c
-long mult2(long a, long b) {
-    return a * b;
-}
+直接调用以代码标号作为目标。间接调用与间接跳转相似，目标前带有 `*`，目标地址可以来自寄存器，也可以来自内存。例如，`call *%rax` 调用入口地址保存在 `%rax` 中的过程。
 
-void multstore(long x, long y, long *dest) {
-    long t = mult2(x, y);
-    *dest = t;
-}
-```
+前面介绍程序编码时使用的 `multstore` 包含一次直接调用：
 
 ```asm
-mult2:
-    movq %rdi, %rax
-    imulq %rsi, %rax
-    ret
-
 multstore:
     pushq %rbx
-    movq %rdx, %rbx       # 跨调用保存 dest
+    movq %rdx, %rbx
     call mult2
     movq %rax, (%rbx)
     popq %rbx
     ret
 ```
 
-设一份具体反汇编中，调用位于 `0x400544`，下一条指令位于 `0x400549`，`mult2` 入口为 `0x400550`。调用前 `%rsp=0x120`，变化如下。
+在链接后的可执行文件中，假设 `main` 在地址 `0x400563` 处执行 `call multstore`，下一条指令位于 `0x400568`，而 `multstore` 的入口地址是 `0x400540`。执行 `call` 时，处理器先将返回地址 `0x400568` 压入栈中，再跳到 `0x400540`。`multstore` 最后执行 `ret`，从栈顶弹出 `0x400568`，于是 `main` 从调用之后继续执行。
 
-| 时刻 | `%rip` 所在位置 | `%rsp` | 栈中返回地址 |
-| --- | --- | --- | --- |
-| 执行调用前 | `0x400544` | `0x120` | 尚未压入本次返回地址 |
-| 进入 `mult2` | `0x400550` | `0x118` | `0x118` 处保存 `0x400549` |
-| `mult2` 准备返回 | `ret` 所在位置 | `0x118` | 仍保存 `0x400549` |
-| 返回调用方 | `0x400549` | `0x120` | 返回地址已从有效栈中弹出 |
+下面的例子展示了嵌套调用。`main` 调用 `top(100)`，`top` 再调用 `leaf(95)`：
 
-`ret` 使用的是栈顶的值，因此函数返回前，必须先恢复自己分配的局部空间和压入的保存值，使 `%rsp` 再次指向正确的返回地址。
+```c
+long leaf(long y) {
+    return y + 2;
+}
+
+long top(long x) {
+    return 2 * leaf(x - 5);
+}
+```
+
+```asm
+leaf:
+    leaq 2(%rdi), %rax          # 返回 y + 2
+    ret
+
+top:
+    subq $5, %rdi               # 计算 x - 5
+    call leaf                    # leaf(x - 5)
+    addq %rax, %rax             # 将返回值乘 2
+    ret
+```
+
+假设 `main` 中 `call top` 后面的指令地址为 `0x400560`，`top` 中 `call leaf` 后面的指令地址为 `0x40054e`。调用过程中的返回地址按以下顺序变化：
+
+1. `main` 执行 `call top`，将 `0x400560` 压栈，然后进入 `top`。
+2. `top` 执行 `call leaf`，将 `0x40054e` 压栈，然后进入 `leaf`。此时 `0x40054e` 位于栈顶，`0x400560` 位于它的上方地址。
+3. `leaf` 执行 `ret`，弹出 `0x40054e`，回到 `top` 完成乘 2。
+4. `top` 执行 `ret`，弹出 `0x400560`，回到 `main`。
+
+每次调用压入一个返回地址，每次返回弹出最近压入的地址，因此同一套机制可以支持任意深度的嵌套调用和递归调用。过程执行 `ret` 前，必须先释放自己的栈空间并恢复压入的寄存器，使 `%rsp` 再次指向正确的返回地址。
 
 ## 6.4 参数传递
 
-**前六个整数或指针参数按顺序通过寄存器传递**，使用的寄存器名称取决于参数大小。
+过程调用除了转移控制，还要传递参数和返回值。P 调用 Q 前，必须把参数放到约定的位置；Q 返回后，P 从 `%rax` 中取得整数或指针返回值。x86-64 的大部分过程间数据传送都通过寄存器完成。
+
+前六个整数或指针参数按照参数列表中的顺序通过寄存器传递。使用哪个寄存器由参数的位置决定，使用寄存器的哪一部分则由参数大小决定。
 
 | 参数位置 | 第 1 个 | 第 2 个 | 第 3 个 | 第 4 个 | 第 5 个 | 第 6 个 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -925,11 +1307,9 @@ multstore:
 | 16 位 | `%di` | `%si` | `%dx` | `%cx` | `%r8w` | `%r9w` |
 | 8 位 | `%dil` | `%sil` | `%dl` | `%cl` | `%r8b` | `%r9b` |
 
-后续整数参数通过栈传递，整数或指针返回值通常放在 `%rax`。在被调用函数刚进入、尚未改变 `%rsp` 时，`(%rsp)` 保存返回地址，第 7 个这类参数位于 `8(%rsp)`，第 8 个位于 `16(%rsp)`。
+如果整数或指针参数超过 6 个，调用者必须在自己的栈帧中为第 7 个及以后的参数分配空间。参数 7 放在栈顶，其后的参数依次放在更高的地址；通过栈传递的每个参数所占空间都按 8 字节的倍数对齐。参数准备完成后，`call` 又会将返回地址压栈。因此，被调用过程刚进入且尚未改变 `%rsp` 时，`(%rsp)` 保存返回地址，第 7 个参数位于 `8(%rsp)`，第 8 个参数位于 `16(%rsp)`。
 
-### 6.4.1 多参数传递示例
-
-`proc` 的八个参数包括不同宽度的整数及相应指针。前六个参数使用寄存器，后两个通过栈传递。
+下面的 `proc` 有 8 个参数，包括不同宽度的整数和相应的指针。参数 `a1`～`a3p` 通过六个参数寄存器传递，`a4` 和 `a4p` 通过栈传递。
 
 ```c
 void proc(long a1, long *a1p, int a2, int *a2p,
@@ -943,16 +1323,16 @@ void proc(long a1, long *a1p, int a2, int *a2p,
 
 ```asm
 proc:
-    movq 16(%rsp), %rax  # 第 8 个参数 a4p
-    addq %rdi, (%rsi)    # *a1p += a1
-    addl %edx, (%rcx)    # *a2p += a2
-    addw %r8w, (%r9)     # *a3p += a3
-    movl 8(%rsp), %edx   # 读取第 7 个参数所在栈槽
-    addb %dl, (%rax)     # 只使用其中的低字节 a4
+    movq 16(%rsp), %rax          # 取出 a4p
+    addq %rdi, (%rsi)            # *a1p += a1
+    addl %edx, (%rcx)            # *a2p += a2
+    addw %r8w, (%r9)             # *a3p += a3
+    movl 8(%rsp), %edx           # 取出 a4 所在栈槽的低 4 字节
+    addb %dl, (%rax)             # *a4p += a4，只使用 %dl
     ret
 ```
 
-函数入口处，`(%rsp)` 是返回地址，`8(%rsp)`、`16(%rsp)` 分别是第 7、8 个参数所在位置。通过栈传递的参数所占空间按 8 字节的倍数安排，但实际运算仍按参数类型使用 `addq`、`addl`、`addw`、`addb`。
+虽然栈上的参数槽按 8 字节的倍数安排，运算仍按照参数本身的类型选择数据宽度。`long`、`int`、`short` 和 `char` 分别使用 `addq`、`addl`、`addw` 和 `addb`。读取 `a4` 时，`movl` 从 `8(%rsp)` 读入 4 字节，但随后的 `addb` 只使用 `%edx` 的低 8 位 `%dl`，也就是实际的 `char` 参数。
 
 ## 6.5 栈上的局部变量
 
@@ -1598,17 +1978,17 @@ void echo_bounded(void) {
 图中缓冲区位于较低地址，canary 在更高处，保存的返回地址又在其上方。在这份布局中，canary 位于分配后栈顶上方 8 字节处。
 
 ```asm
-# 入口片段
-movq %fs:0x28, %rax       # 从线程相关区域取得校验值
-movq %rax, 8(%rsp)       # 保存到当前栈帧
+    # 入口片段
+    movq %fs:0x28, %rax       # 从线程相关区域取得校验值
+    movq %rax, 8(%rsp)       # 保存到当前栈帧
 
-# 返回前的片段
-movq 8(%rsp), %rax
-xorq %fs:0x28, %rax       # 相同则结果为零
-je .Lcanary_ok
-call __stack_chk_fail    # 校验失败
+    # 返回前的片段
+    movq 8(%rsp), %rax
+    xorq %fs:0x28, %rax       # 相同则结果为零
+    je .Lcanary_ok
+    call __stack_chk_fail    # 校验失败
 .Lcanary_ok:
-# 恢复局部空间后返回
+    # 恢复局部空间后返回
 ```
 
 `%fs:0x28` 是这个实现中取得校验值的位置。`xorq` 比较后的零标志决定是否通过检查，失败时转入错误处理函数。canary 通过检测被覆盖的值发现问题，不能替代写入时的边界约束。
