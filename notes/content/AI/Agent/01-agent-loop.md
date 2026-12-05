@@ -9,7 +9,7 @@ parent: AI/Agent/
 
 一次大语言模型（Large Language Model，LLM）调用接收一份输入并返回模型输出。**语言模型智能体（Agent）**把模型调用放进一个运行循环中。模型根据当前输入选择下一步，程序执行模型请求的动作，再将执行结果交给模型。用户问“课程笔记里怎样解释注意力中的 Query 和 Key”时，Agent 可以先搜索关键词，再读取匹配的小节，最后根据原文回答。
 
-这里的**环境**是程序可以访问的笔记库，**动作**是一次搜索或读取，**观察**是动作返回的片段、路径或错误信息。模型生成工具请求，运行程序负责执行。一次任务中记录下来的动作与观察构成**轨迹（Trajectory）**，后面可以用它定位工具选择和执行中的问题。
+在这个例子里，笔记库是环境，搜索和读取是动作，返回的片段、路径或错误信息是观察。程序记录工具请求和结果，就能将这些动作与观察保存为可检查的轨迹。 [智能体与任务环境](agent-foundations.md)
 
 当任务的步骤固定时，可以用程序编排工作流（Workflow），例如依次读取指定文件、提取标题、生成索引。当下一步取决于搜索结果时，可以把选择交给模型，例如让模型根据命中的章节决定继续读取哪篇笔记。一个应用可以在固定流程中使用一段 Agent 循环。
 
@@ -35,11 +35,11 @@ parent: AI/Agent/
 达到上限时，返回停止原因和已有结果
 ```
 
-**ReAct（Reasoning and Acting）**交替进行推理、行动和观察，利用执行结果决定下一步。以网页任务为例，模型输入包括可用动作、用户指令、既往动作和观察以及当前页面状态。图中的 `g` 表示用户指令，`τ≤t` 表示截至当前步骤可用的轨迹，`πLM` 表示由语言模型实现的动作选择策略。
+**ReAct（Reasoning and Acting）**交替进行推理、行动和观察。图中语言模型（LLM）依据用户目标和已经获得的观察判断下一步（Thought）。需要查询或操作时，它通过函数调用（Function Call）请求工具。
 
-![网页 ReAct 输入包含动作空间、用户指令、历史动作和观察以及当前页面状态](../CS224N/figures/lecture14/react-loop.png)
+<img src="figures/hello-agents/react-loop.png" alt="ReAct 循环中语言模型通过函数调用使用工具，动作作用于环境，新的观察返回模型" style="background-color: #fff" />
 
-图中模型根据这些输入生成下一步的思考与动作，分别填入 `Thought` 和 `Action`。网页环境执行点击或输入后，返回新的 HTML 状态。笔记 Agent 的搜索和读取遵循相同的交互关系。搜索命中多个同名小节时，模型根据返回的标题和片段选一个文件读取。读取返回原文后，模型才有依据作答。用原生工具调用接口实现时，可以直接获取结构化的工具请求，并记录实际调用及结果。
+程序执行请求后，动作（Action）的结果作为新观察（Observation）回到模型。搜索命中多个同名小节时，模型可以根据返回的标题和片段选一个文件读取，再依据原文作答。运行程序记录的是实际工具调用及其结果。 [经典范式比较](classic-agent-patterns.md)
 
 ## 4. 只读笔记 Agent 实践
 
@@ -50,6 +50,7 @@ parent: AI/Agent/
 
 ## 参考资料
 
+- [Datawhale Hello-Agents 第 4 章《智能体经典范式构建》](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md)，图 4.1 按 [CC BY-NC-SA 4.0](https://github.com/datawhalechina/hello-agents/blob/main/LICENSE.txt) 使用。
+- [Hello-Agents 第 7 章《构建你的 Agent 框架》](https://github.com/datawhalechina/hello-agents#-内容导航)
 - [《深入理解 AI Agent》第 1 章](https://github.com/bojieli/ai-agent-book/blob/main/book/chapter1.md)
-- [Hello-Agents 第 4 章与第 7 章](https://github.com/datawhalechina/hello-agents#-内容导航)
 - [CS224N 第 14 讲的 ReAct 与智能体交互](../CS224N/14-reasoning-agents.md)

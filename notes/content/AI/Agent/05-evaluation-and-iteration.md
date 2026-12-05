@@ -48,6 +48,6 @@ parent: AI/Agent/
 
 ## 参考资料
 
+- [Hello-Agents 第 12 章 智能体性能评估](https://github.com/datawhalechina/hello-agents#-内容导航)
 - [《深入理解 AI Agent》第 7 章](https://github.com/bojieli/ai-agent-book/blob/main/book/chapter7.md)
 - [《深入理解 AI Agent》第 9 章](https://github.com/bojieli/ai-agent-book/blob/main/book/chapter9.md)
-- [Hello-Agents 第 12 章：智能体性能评估](https://github.com/datawhalechina/hello-agents#-内容导航)

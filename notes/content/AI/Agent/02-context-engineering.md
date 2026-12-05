@@ -7,7 +7,7 @@ parent: AI/Agent/
 
 ## 1. 每一步模型调用的输入
 
-**上下文（Context）**是模型在一次调用中可以使用的信息，包括任务指令、用户消息、工具说明、此前的动作和观察，以及本轮选入的参考资料。**上下文工程（Context Engineering）**决定哪些信息在何时进入模型输入，以及任务持续进行时怎样更新这些信息。笔记 Agent 第一次调用模型时可能只需提供工具清单和问题，开始生成回答时则需要包含刚读到的原文和它的出处。
+**上下文（Context）**是模型在一次调用中可以使用的信息，包括任务指令、用户消息、工具说明、此前的动作和观察，以及本轮选入的参考资料。**上下文工程（Context Engineering）**决定哪些信息在何时进入模型输入，以及任务持续进行时怎样更新这些信息。笔记 Agent 第一次调用模型时可能只需提供工具清单和问题，开始生成回答时则需要包含检索选出的原文和它的出处。 [知识检索与跨会话记忆](03-retrieval-and-memory.md)
 
 **上下文窗口（Context Window）**用词元（Token）计量，是模型单次处理的序列长度限制。应用需要给回答预留空间，并为历史、工具定义和文档片段分配预算。工具连续返回整篇文章时，上下文会很快增长。可以让搜索只给标题、片段和路径，模型选出需要核对的候选后再读取相应段落。
 
@@ -42,6 +42,7 @@ parent: AI/Agent/
 
 ## 参考资料
 
+- [Hello-Agents 第 9 章 上下文工程](https://github.com/datawhalechina/hello-agents#-内容导航)
 - [《深入理解 AI Agent》第 2 章](https://github.com/bojieli/ai-agent-book/blob/main/book/chapter2.md)
 - [Learn Claude Code s07：Skill Loading](https://github.com/shareAI-lab/learn-claude-code/tree/main/s07_skill_loading)
 - [Learn Claude Code s08：Context Compact](https://github.com/shareAI-lab/learn-claude-code/tree/main/s08_context_compact)

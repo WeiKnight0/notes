@@ -44,6 +44,6 @@ parent: AI/Agent/
 
 ## 参考资料
 
-- [《深入理解 AI Agent》第 3 章](https://github.com/bojieli/ai-agent-book/blob/main/book/chapter3.md)
 - [Hello-Agents 第 8 章：记忆与检索](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md)
+- [《深入理解 AI Agent》第 3 章](https://github.com/bojieli/ai-agent-book/blob/main/book/chapter3.md)
 - [Learn Claude Code s09：Memory System](https://github.com/shareAI-lab/learn-claude-code/tree/main/s09_memory)
