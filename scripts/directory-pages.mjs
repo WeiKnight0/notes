@@ -20,7 +20,7 @@ export function subjectArt(subject, id) {
 
 export function renderDirectory(page, notes, base) {
   const href = (route) => publicPath(base, route ? `${route}/` : '');
-  const subjects = directoryPages.filter((item) => item.route);
+  const subjects = directoryPages.filter((item) => item.route && !item.parent);
   const count = (route) => notes.filter((item) => item.route.startsWith(`${route}/`)).length;
   const updated = `<time datetime="${escapeHtml(page.date)}">${new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(page.date))}</time>`;
   const tags = (page.tags || []).map((tag) => `<span>${escapeHtml(tag)}</span>`).join('');
@@ -29,15 +29,21 @@ export function renderDirectory(page, notes, base) {
     const resources = (page.resources || []).map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)} ↗</a>`).join('');
     return `<main class="catalog-main home-catalog"><header class="home-intro"><div class="home-intro-copy"><h1>${escapeHtml(page.title)}</h1><p class="home-description">${escapeHtml(page.description)}</p><div class="catalog-meta"><span>${subjects.length} subjects</span><span>${notes.length} notes</span><span>Updated ${updated}</span></div></div><img class="home-cover" src="${publicPath(base, page.cover)}" alt="" width="640" height="420" fetchpriority="high" /></header><section aria-label="Subjects"><div class="subject-grid">${cards}</div></section>${resources ? `<aside class="catalog-resources"><span class="catalog-eyebrow">ELSEWHERE</span><h2>Code & resources</h2>${resources}</aside>` : ''}</main>`;
   }
+  const parent = directoryPages.find((item) => item.route && item.route === page.parent);
+  const back = parent
+    ? `<a class="catalog-back" href="${href(parent.route)}">← ${escapeHtml(parent.title)}</a>`
+    : `<a class="catalog-back" href="${base}">← All subjects</a>`;
   const renderHtml = (html) => html.replaceAll('{{base}}', base);
   const introduction = page.introHtml ? `<div class="catalog-introduction catalog-prose">${renderHtml(page.introHtml)}</div>` : '';
   const supplements = (page.supplements || []).map((section) => `<section class="catalog-supplement" id="${escapeHtml(section.id)}"><h2>${escapeHtml(section.title)}</h2><div class="catalog-prose">${renderHtml(section.html)}</div></section>`).join('');
   const footer = page.footerHtml ? `<footer class="catalog-page-note">${renderHtml(page.footerHtml)}</footer>` : '';
+  const noteRoutes = new Set(notes.map((note) => note.route));
   const groups = page.groups.map((group, i) => {
     const entries = (group.entries || []).map((entry) => `<li><a href="${href(entry.route)}"><span>${escapeHtml(entry.title)}</span><span class="note-arrow" aria-hidden="true">→</span></a></li>`).join('');
+    const noteCount = (group.entries || []).filter((entry) => noteRoutes.has(entry.route)).length;
     const prose = group.html ? `<div class="catalog-prose">${group.html.replaceAll('{{base}}', base)}</div>` : '';
     const art = { title: group.title, art: group.art || page.art };
-    return `<section class="catalog-module" id="${escapeHtml(group.id)}" aria-labelledby="module-${i}"><div class="module-heading"><div class="module-art">${subjectArt(art, `module-${i}`)}</div><h2 id="module-${i}">${escapeHtml(group.title)}</h2>${group.entries ? `<p class="module-count">${group.entries.length} notes</p>` : ''}</div><div class="module-content">${prose}${entries ? `<ul class="module-notes">${entries}</ul>` : ''}</div></section>`;
+    return `<section class="catalog-module" id="${escapeHtml(group.id)}" aria-labelledby="module-${i}"><div class="module-heading"><div class="module-art">${subjectArt(art, `module-${i}`)}</div><h2 id="module-${i}">${escapeHtml(group.title)}</h2>${noteCount ? `<p class="module-count">${noteCount} notes</p>` : ''}</div><div class="module-content">${prose}${entries ? `<ul class="module-notes">${entries}</ul>` : ''}</div></section>`;
   }).join('');
-  return `<main class="catalog-main" style="--subject-color:${page.color}"><nav class="catalog-breadcrumb" aria-label="Breadcrumb"><a class="catalog-back" href="${base}">← All subjects</a><span>${escapeHtml(page.title)}</span></nav><header class="subject-intro"><div class="subject-intro-copy"><p class="catalog-eyebrow">${escapeHtml(page.label)}</p><h1>${escapeHtml(page.title)}</h1><p class="subject-description">${escapeHtml(page.description)}</p><div class="catalog-meta"><span>${count(page.route)} notes</span><span>Updated ${updated}</span>${tags}</div></div><div class="subject-hero-art">${subjectArt(page, 'hero')}</div></header>${introduction}<div class="catalog-section-heading"><h2>Contents</h2></div><div class="catalog-modules">${groups}</div>${supplements}${footer}</main>`;
+  return `<main class="catalog-main" style="--subject-color:${page.color}"><nav class="catalog-breadcrumb" aria-label="Breadcrumb">${back}<span>${escapeHtml(page.title)}</span></nav><header class="subject-intro"><div class="subject-intro-copy"><p class="catalog-eyebrow">${escapeHtml(page.label)}</p><h1>${escapeHtml(page.title)}</h1><p class="subject-description">${escapeHtml(page.description)}</p><div class="catalog-meta"><span>${count(page.route)} notes</span><span>Updated ${updated}</span>${tags}</div></div><div class="subject-hero-art">${subjectArt(page, 'hero')}</div></header>${introduction}<div class="catalog-section-heading"><h2>Contents</h2></div><div class="catalog-modules">${groups}</div>${supplements}${footer}</main>`;
 }

@@ -5,7 +5,7 @@ export default {
   "title": "人工智能",
   "date": "2026-09-10T00:00:00",
   "label": "ARTIFICIAL INTELLIGENCE",
-  "description": "机器学习基础、神经网络、语言模型、多模态与强化学习。",
+  "description": "机器学习基础、神经网络、语言模型、Agent、多模态与强化学习。",
   "art": "neural",
   "color": "#77885c",
   "tags": [],
@@ -53,6 +53,17 @@ export default {
       ]
     },
     cs224n,
+    {
+      "id": "agent",
+      "title": "Agent",
+      "art": "network",
+      "entries": [
+        {
+          "title": "Agent 学科目录",
+          "route": "AI/Agent"
+        }
+      ]
+    },
     {
       "id": "多模态学习",
       "title": "多模态学习",
