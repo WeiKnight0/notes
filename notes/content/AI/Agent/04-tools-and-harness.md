@@ -1,9 +1,13 @@
 ---
 title: 工具扩展与 Agent Harness
-date: 2026-12-05
+date: 2026-12-06
 lang: zh-cn
 parent: AI/Agent/
 ---
+
+[教材目录](learning-guide.md)
+
+本篇补充工具执行边界、任务恢复和子智能体，作为第七章之后的工程专题阅读。
 
 ## 1. 工具接口与执行结果
 

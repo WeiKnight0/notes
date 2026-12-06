@@ -1,9 +1,13 @@
 ---
 title: 最小 Agent 与工具调用
-date: 2026-12-05
+date: 2026-12-06
 lang: zh-cn
 parent: AI/Agent/
 ---
+
+[教材目录](learning-guide.md)
+
+本篇补充模型原生工具调用和执行循环，可结合第一章的旅行助手与第七章的接口设计阅读。
 
 ## 1. 模型调用与 Agent
 
