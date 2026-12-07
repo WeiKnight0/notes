@@ -1982,8 +1982,8 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
         box-shadow: none;
         border: 1px solid var(--reader-line);
         border-radius: 9px;
-        font-size: 0.9375rem;
-        line-height: 1.7;
+        font-size: 0.875rem;
+        line-height: 1.85;
     }
 
     .content-page .chapter-content table :is(th, td):not(:has(pre)) {
@@ -2001,7 +2001,7 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
 
     .content-page .chapter-content :not(pre) > code {
         display: inline;
-        font-size: 0.95em;
+        font-size: 0.85em;
         padding: 0.15em 0.35em;
         border-radius: 4px;
         background: var(--light-bg);
@@ -2011,8 +2011,8 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
     .content-page .chapter-content pre.astro-code {
         border-radius: 10px;
         box-shadow: none;
-        font-size: 0.9375rem;
-        line-height: 1.7;
+        font-size: 0.8125rem;
+        line-height: 1.85;
     }
 
     .content-page .chapter-content .note-solution {
@@ -2037,14 +2037,10 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
 
 
 @media screen {
-    .content-page {
-        --outline-width: 288px;
-    }
-
     .content-page .content-section {
-        width: calc(100% - var(--outline-width));
+        width: calc(100% - 256px);
         max-width: 1180px;
-        margin-left: max(var(--outline-width), calc((100% + var(--outline-width) - 1180px) / 2));
+        margin-left: max(256px, calc((100% + 256px - 1180px) / 2));
         margin-right: auto;
         padding: 2.5rem clamp(1.25rem, 3.4vw, 3.25rem) 3rem;
     }
@@ -2065,7 +2061,7 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
     .content-page .note-outline {
         position: fixed;
         inset: var(--navbar-height) auto 0 0;
-        width: var(--outline-width);
+        width: 256px;
         max-height: none;
         border: 0;
         border-right: 1px solid var(--reader-line);
@@ -2143,18 +2139,18 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
         transition: color 150ms ease, background-color 150ms ease;
     }
 
-    .content-page .outline-link[data-level="1"] {
+    .content-page .outline-link[data-level="1"],
+    .content-page .outline-link[data-level="2"] {
         margin-top: 0.375rem;
         color: rgb(var(--shell-text));
         font-weight: 650;
     }
 
     .content-page .outline-link:first-child { margin-top: 0.5rem; }
-    .content-page .outline-link[data-level="2"] { padding-left: 1.5rem; font-weight: 550; }
-    .content-page .outline-link[data-level="3"] { padding-left: 2.25rem; }
-    .content-page .outline-link[data-level="4"] { padding-left: 3rem; font-size: 0.8125rem; }
-    .content-page .outline-link[data-level="5"] { padding-left: 3.75rem; font-size: 0.8125rem; }
-    .content-page .outline-link[data-level="6"] { padding-left: 4.5rem; font-size: 0.8125rem; }
+    .content-page .outline-link[data-level="3"] { padding-left: 1.5rem; }
+    .content-page .outline-link[data-level="4"] { padding-left: 2.25rem; font-size: 0.8125rem; }
+    .content-page .outline-link[data-level="5"] { padding-left: 3rem; font-size: 0.8125rem; }
+    .content-page .outline-link[data-level="6"] { padding-left: 3.75rem; font-size: 0.8125rem; }
 
     .content-page .outline-link[data-level="3"]::before,
     .content-page .outline-link[data-level="4"]::before,
@@ -2162,7 +2158,7 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
     .content-page .outline-link[data-level="6"]::before {
         content: '';
         position: absolute;
-        left: 1.5rem;
+        left: 0.75rem;
         top: 0.8625rem;
         width: 4px;
         height: 4px;
@@ -2170,9 +2166,9 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
         background: rgb(var(--shell-border) / 0.25);
     }
 
-    .content-page .outline-link[data-level="4"]::before { left: 2.25rem; }
-    .content-page .outline-link[data-level="5"]::before { left: 3rem; }
-    .content-page .outline-link[data-level="6"]::before { left: 3.75rem; }
+    .content-page .outline-link[data-level="4"]::before { left: 1.5rem; }
+    .content-page .outline-link[data-level="5"]::before { left: 2.25rem; }
+    .content-page .outline-link[data-level="6"]::before { left: 3rem; }
 
     .content-page .outline-link:hover {
         background: rgb(var(--shell-border) / 0.05);
@@ -2278,11 +2274,10 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
     }
 
     @media (min-width: 841px) and (max-width: 1030px) {
-        .content-page { --outline-width: 272px; }
         .content-page .note-outline {
             position: fixed;
             inset: var(--navbar-height) auto 0 0;
-            width: var(--outline-width);
+            width: 256px;
             padding: 1.25rem 0.875rem;
             border-bottom: 0;
             border-right: 1px solid var(--reader-line);
