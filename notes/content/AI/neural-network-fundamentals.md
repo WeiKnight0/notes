@@ -3,7 +3,7 @@ title: 神经网络基础与训练机制
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/neural-networks/
 ---
 
 ## 多层感知机：线性层、激活与前向传播

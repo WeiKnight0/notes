@@ -3,7 +3,7 @@ title: 线性回归与分类
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/machine-learning/
 ---
 
 ## 线性回归：最小二乘与梯度下降

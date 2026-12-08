@@ -3,7 +3,7 @@ title: 循环网络与序列建模
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/neural-networks/
 ---
 
 ## 循环神经网络：RNN、LSTM、GRU 与 BPTT

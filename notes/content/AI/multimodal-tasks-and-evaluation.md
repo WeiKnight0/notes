@@ -3,7 +3,7 @@ title: 多模态任务与评价
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/multimodal/
 ---
 
 ## 图文任务：配对数据与评估

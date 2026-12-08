@@ -52,7 +52,9 @@ test('directories render aligned modules without duplicate numbering and retain 
   }
   const ai = renderDirectory(directoryPages.find((page) => page.route === 'AI'), notes, '/notes/');
   assert.ok(ai.includes('共同基础'));
-  assert.ok(collect(ai, 'section', 'id').includes('机器学习基础'));
+  assert.ok(ai.includes('机器学习基础'));
+  assert.ok(ai.includes('subject-grid'));
+  assert.equal(collect(ai, 'a', 'class').filter((value) => value === 'subject-card').length, 6);
   const organization = renderDirectory(directoryPages.find((page) => page.route === 'Computer-Organization'), notes, '/notes/');
   assert.ok(organization.includes('许可说明'));
   assert.ok(organization.includes('/notes/Computer-Organization/SOURCE-LICENSE.txt'));
@@ -73,4 +75,27 @@ test('directory renderer and configuration do not import Markdown processing', a
   assert.ok(!renderer.includes('renderMarkdown'));
   assert.ok(!renderer.includes('parseFragment'));
   assert.ok(!sources.includes('index.md'));
+});
+
+
+test('AI subjects have dedicated pages, correct parents and note navigation', async () => {
+  const children = directoryPages.filter((page) => page.parent === 'AI');
+  assert.equal(children.length, 6);
+  for (const base of ['/notes/', '/']) {
+    const home = renderDirectory(directoryPages.find((page) => !page.route), notes, base);
+    const ai = renderDirectory(directoryPages.find((page) => page.route === 'AI'), notes, base);
+    for (const page of children) {
+      assert.ok(!collect(home, 'a', 'href').includes(`${base}${page.route}/`));
+      assert.ok(collect(ai, 'a', 'href').includes(`${base}${page.route}/`));
+      const html = renderDirectory(page, notes, base);
+      assert.ok(collect(html, 'a', 'href').includes(`${base}AI/`));
+      assert.ok(html.includes(`${page.groups[0].entries.length} notes`));
+    }
+  }
+  for (const page of children) {
+    for (const entry of page.groups.flatMap((group) => group.entries)) {
+      const source = await fs.readFile(path.join(content, `${entry.route}.md`), 'utf8');
+      assert.ok(source.split('---')[1].includes(`parent: ${page.route}/`), entry.route);
+    }
+  }
 });

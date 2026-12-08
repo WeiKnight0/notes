@@ -3,7 +3,7 @@ title: 强化学习基础
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/reinforcement-learning/
 ---
 
 ## Agent–Environment 交互、轨迹与回报
