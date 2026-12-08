@@ -4,17 +4,10 @@ export default {
   "date": "2026-10-16",
   "label": "COMPUTER SYSTEMS · CSAPP",
   "description": "连接程序与机器，理解信息表示、机器级代码与程序性能。",
-  "art": "chip",
-  "color": "#9b6e72",
-  "tags": [
-    "CSAPP",
-    "Computer Systems"
-  ],
   "groups": [
     {
       "id": "章节",
       "title": "章节",
-      "art": "chip",
       "entries": [
         {
           "title": "第 1 章：计算机系统漫游",

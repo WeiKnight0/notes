@@ -4,14 +4,10 @@ export default {
   "date": "2025-07-24 11:41:17",
   "label": "OPERATING SYSTEMS",
   "description": "进程、线程、内存与文件系统，理解操作系统如何管理计算机资源。",
-  "art": "layers",
-  "color": "#8274a5",
-  "tags": [],
   "groups": [
     {
       "id": "table-of-contents",
       "title": "Table of Contents",
-      "art": "layers",
       "entries": [
         {
           "title": "1-Introduction",

@@ -3,7 +3,7 @@ title: 学习范式
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/machine-learning/
 ---
 
 ## 学习范式：监督、无监督、自监督与强化学习

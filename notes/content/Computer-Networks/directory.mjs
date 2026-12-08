@@ -4,14 +4,10 @@ export default {
   "date": "2026-08-27",
   "label": "COMPUTER NETWORKS",
   "description": "从数据交换到应用协议，沿网络分层理解通信过程。",
-  "art": "network",
-  "color": "#468c8b",
-  "tags": [],
   "groups": [
     {
       "id": "基础与分层",
       "title": "基础与分层",
-      "art": "network",
       "entries": [
         {
           "title": "计算机网络概述：互联网结构与数据交换",
@@ -38,7 +34,6 @@ export default {
     {
       "id": "网络层",
       "title": "网络层",
-      "art": "network",
       "entries": [
         {
           "title": "网络层：IP 编址、子网划分与数据报",
@@ -57,7 +52,6 @@ export default {
     {
       "id": "端到端与应用",
       "title": "端到端与应用",
-      "art": "network",
       "entries": [
         {
           "title": "传输层：UDP、可靠传输与 TCP",

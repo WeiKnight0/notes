@@ -3,7 +3,7 @@ title: CLIP 与图文对齐
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/multimodal/
 ---
 
 ## 双编码器结构

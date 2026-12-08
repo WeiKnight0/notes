@@ -3,7 +3,7 @@ title: 机器学习理论
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/machine-learning/
 ---
 
 ## 学习目标：数据、模型与训练

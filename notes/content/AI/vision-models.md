@@ -3,7 +3,7 @@ title: 卷积网络与视觉模型
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/neural-networks/
 ---
 
 ## 卷积神经网络：卷积、步幅、填充与池化

@@ -3,7 +3,7 @@ title: 多臂老虎机
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/reinforcement-learning/
 ---
 
 ## $k$ 臂老虎机

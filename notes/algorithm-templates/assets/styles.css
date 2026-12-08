@@ -1,40 +1,58 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./inter-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
-  --bg: #f7f9f8;
+  --bg: #fdfefd;
   --panel: #ffffff;
-  --panel-soft: #eef2f1;
-  --panel-subtle: #f4f6f5;
+  --panel-soft: #eaf5f1;
+  --panel-subtle: #f0f7f4;
   --text: #263735;
-  --muted: #5f706e;
-  --line: #dce3e0;
-  --primary: #136f63;
-  --primary-dark: #0e594f;
-  --primary-soft: #e9f3ef;
+  --muted: #596f6b;
+  --line: #cbded7;
+  --primary: #24837b;
+  --primary-dark: #1c6c66;
+  --primary-soft: #ddf1e4;
   --button-text: #ffffff;
-  --code-bg: #f1f4f6;
-  --code-text: #30404e;
+  --code-bg: #f0f7f4;
+  --code-text: #263735;
   --header-bg: rgba(255, 255, 255, 0.96);
   --radius: 8px;
   --mono: Consolas, Menlo, Monaco, "Ubuntu Mono", "Courier New", monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
 
 :root[data-color-theme='dark'] {
   color-scheme: dark;
-  --bg: #202226;
-  --panel: #26292e;
-  --panel-soft: #30353d;
-  --panel-subtle: #2b3037;
-  --text: #c6cbd3;
-  --muted: #a4adb8;
-  --line: #414750;
-  --primary: #8fbdcb;
-  --primary-dark: #afd0da;
-  --primary-soft: #303f48;
-  --button-text: #202b30;
-  --code-bg: #25282e;
-  --code-text: #c3c9d2;
-  --header-bg: rgba(38, 41, 46, 0.96);
+  --bg: #122f2c;
+  --panel: #163531;
+  --panel-soft: #25554e;
+  --panel-subtle: #1d423d;
+  --text: #e0ebe7;
+  --muted: #a1bdb5;
+  --line: #345a53;
+  --primary: #3aa99f;
+  --primary-dark: #87d3c3;
+  --primary-soft: #1d423d;
+  --button-text: #122f2c;
+  --code-bg: #15332f;
+  --code-text: #d4e5dd;
+  --header-bg: rgba(22, 53, 49, 0.96);
 }
 
 * { box-sizing: border-box; }

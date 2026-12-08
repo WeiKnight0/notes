@@ -1,18 +1,38 @@
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("./inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("./inter-latin-wght-italic.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
     color-scheme: light;
-    --shell-bg: 247 249 248;
+    --shell-bg: 253 254 253;
     --shell-surface: 255 255 255;
-    --shell-text: 29 45 43;
-    --shell-muted: 86 105 103;
-    --shell-border: 37 72 68;
-    --shell-accent: 19 111 99;
-    --shell-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    --shell-text: 38 55 53;
+    --shell-muted: 89 111 107;
+    --shell-border: 22 79 74;
+    --shell-accent: 36 131 123;
+    --shell-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     --navbar-height: 4rem;
     --note-anchor-offset: calc(var(--navbar-height) + 1.5rem);
-    --primary-color: #136f63;
-    --secondary-color: #5f706e;
+    /* Cyan 600 for light surfaces; Cyan 400 for dark surfaces. */
+    --primary-color: #24837b;
+    --primary-hover: #1c6c66;
+    --secondary-color: #596f6b;
     --text-color: #263735;
-    --light-bg: #edf3f0;
+    --light-bg: #eaf5f1;
     --white: #ffffff;
     --border-radius: 8px;
     --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -20,16 +40,16 @@
     --code-font: "Consolas", "Menlo", "Ubuntu Mono", "DejaVu Sans Mono", "Monaco", "Roboto Mono", "Courier New", monospace;
 
     /* 代码高亮特定颜色 */
-    --code-bg: #000a2008;
-    --code-text: #333333;
-    --code-border: #444c56;
-    --code-line-number: #768390;
-    --code-line-highlight: rgba(99, 110, 123, 0.4);
-    --code-toolbar-bg: #edf3f8;
-    --code-toolbar-border: #d8e1ec;
-    --code-toolbar-text: #42546a;
+    --code-bg: #164f4a08;
+    --code-text: #263735;
+    --code-border: #345a53;
+    --code-line-number: #596f6b;
+    --code-line-highlight: rgba(36, 131, 123, 0.12);
+    --code-toolbar-bg: #eaf5f1;
+    --code-toolbar-border: #cbded7;
+    --code-toolbar-text: #46655e;
     --code-control-bg: #ffffff;
-    --code-control-hover: #dfe9f5;
+    --code-control-hover: #d6ebe3;
     --code-control-success: #287a52;
     --code-control-error: #b42318;
 
@@ -55,29 +75,30 @@
 /* 暗黑模式变量 */
 [data-theme="dark"] {
     color-scheme: dark;
-    --shell-bg: 32 34 38;
-    --shell-surface: 38 41 46;
-    --shell-text: 211 215 221;
-    --shell-muted: 164 173 184;
-    --shell-border: 173 184 198;
-    --shell-accent: 143 189 203;
-    --primary-color: #8fbdcb;
-    --secondary-color: #a4adb8;
-    --text-color: #c6cbd3;
-    --light-bg: #2b3037;
-    --white: #26292e;
+    --shell-bg: 18 47 44;
+    --shell-surface: 22 53 49;
+    --shell-text: 224 235 231;
+    --shell-muted: 161 189 181;
+    --shell-border: 135 211 195;
+    --shell-accent: 58 169 159;
+    --primary-color: #3aa99f;
+    --primary-hover: #87d3c3;
+    --secondary-color: #a1bdb5;
+    --text-color: #e0ebe7;
+    --light-bg: #1d423d;
+    --white: #163531;
 
     /* 代码高亮特定颜色 */
-    --code-bg: #25282e;
-    --code-text: #c3c9d2;
-    --code-border: #444c56;
-    --code-line-number: #939daa;
-    --code-line-highlight: rgba(143, 158, 177, 0.12);
-    --code-toolbar-bg: #20252d;
-    --code-toolbar-border: #3b424d;
-    --code-toolbar-text: #b8c2cf;
-    --code-control-bg: #2d333d;
-    --code-control-hover: #39414d;
+    --code-bg: #15332f;
+    --code-text: #d4e5dd;
+    --code-border: #345a53;
+    --code-line-number: #91aea5;
+    --code-line-highlight: rgba(58, 169, 159, 0.12);
+    --code-toolbar-bg: #122f2c;
+    --code-toolbar-border: #345a53;
+    --code-toolbar-text: #b4d0c6;
+    --code-control-bg: #1d423d;
+    --code-control-hover: #25554e;
     --code-control-success: #75c69b;
     --code-control-error: #ff8d85;
 
@@ -86,7 +107,7 @@
     --code-type: #e5c07b;
     --code-string: #98c379;
     --code-number: #d19a66;
-    --code-comment: #939daa;
+    --code-comment: #91aea5;
     --code-function: #61afef;
     --code-constant: #56b6c2;
     --code-tag: #e06c75;
@@ -129,7 +150,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    font-family: 'Times New Roman', '宋体', sans-serif;
+    font-family: var(--shell-font);
     color: var(--text-color);
     background-color: rgb(var(--shell-bg));
     line-height: 1.6;
@@ -286,20 +307,6 @@ body {
     gap: 0.35rem;
 }
 
-.chapter-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-}
-
-.chapter-tags .tag {
-    background: rgb(var(--shell-border) / 0.055);
-    padding: 0.25rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    overflow-wrap: anywhere;
-}
-
 /* 内容区域 */
 .content-section {
     flex: 1;
@@ -424,7 +431,7 @@ body {
 }
 
 .chapter-content a:hover {
-    color: #3a5a8f;
+    color: var(--primary-hover);
     border-bottom-style: solid;
 }
 
@@ -452,7 +459,7 @@ code {
     word-break: normal;
     display: inline-block;
     /* 防止代码片段被分割 */
-    color: #245bad;
+    color: var(--primary-color);
 }
 
 [data-theme="dark"] code {
@@ -461,7 +468,7 @@ code {
     word-break: normal;
     display: inline-block;
     /* 防止代码片段被分割 */
-    color: #6d8cc7;
+    color: var(--primary-color);
 }
 
 /* ===== 代码块核心样式 ===== */
@@ -556,7 +563,7 @@ table tr:last-child td {
 }
 
 [data-theme="dark"] .chapter-content a:hover {
-    color: #b0d2dd;
+    color: var(--primary-hover);
 }
 
 /* 响应式优化 */
@@ -1011,9 +1018,7 @@ figure.highlight figcaption a:hover {
     }
 
     .chapter-meta,
-    .chapter-meta *,
-    .chapter-tags,
-    .tag {
+    .chapter-meta * {
         color: #555555 !important;
         background: transparent !important;
         box-shadow: none;
@@ -1131,7 +1136,7 @@ figure.highlight figcaption a:hover {
     color: var(--code-toolbar-text);
     cursor: pointer;
     display: inline-flex;
-    font-family: Arial, 'Microsoft YaHei', sans-serif;
+    font-family: var(--shell-font);
     font-size: 0.75rem;
     font-weight: 600;
     gap: 0.4rem;
@@ -1285,7 +1290,7 @@ html[data-notes-outline="collapsed"] .note-layout.wide-content {
     border: 1px solid color-mix(in srgb, var(--primary-color) 22%, transparent);
     border-radius: var(--border-radius);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-    font-family: Arial, "Microsoft YaHei", sans-serif;
+    font-family: var(--shell-font);
     transition: var(--transition);
 }
 
@@ -1850,9 +1855,7 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
 
 @media screen {
     body.content-page {
-        --shell-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
         --reader-line: rgb(var(--shell-border) / 0.14);
-        --reader-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
         font-family: var(--shell-font);
         font-size: 16px;
         line-height: 1.95;
@@ -1885,12 +1888,15 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
     }
 
     .content-page .chapter-content :is(h1, h2, h3, h4, h5, h6) {
+        font-family: var(--shell-font);
         color: var(--text-color);
         letter-spacing: 0;
     }
 
     .content-page .chapter-content h1 {
-        font: 500 1.85rem/1.6 var(--reader-serif);
+        font-size: 1.85rem;
+        font-weight: 500;
+        line-height: 1.6;
         margin: 2.5rem 0 1.2rem;
         padding-bottom: 0.4rem;
         border-bottom: 1px solid var(--reader-line);

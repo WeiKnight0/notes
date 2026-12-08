@@ -3,7 +3,7 @@ title: Attention 与 Transformer
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/neural-networks/
 ---
 
 ## Attention：Q/K/V、掩码与多头注意力

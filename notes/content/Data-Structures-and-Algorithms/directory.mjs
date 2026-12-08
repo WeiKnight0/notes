@@ -4,14 +4,10 @@ export default {
   "date": "2026-07-10",
   "label": "DATA STRUCTURES & ALGORITHMS",
   "description": "数据结构、算法方法与 Hot 100 题解，从基础概念到代码实现。",
-  "art": "graph",
-  "color": "#537c91",
-  "tags": [],
   "groups": [
     {
       "id": "数据结构",
       "title": "数据结构",
-      "art": "graph",
       "entries": [
         {
           "title": "绪论",
@@ -50,7 +46,6 @@ export default {
     {
       "id": "算法",
       "title": "算法",
-      "art": "graph",
       "entries": [
         {
           "title": "Complexity Analysis 复杂度分析",
@@ -105,7 +100,6 @@ export default {
     {
       "id": "hot-100-解析",
       "title": "Hot 100 解析",
-      "art": "graph",
       "entries": [
         {
           "title": "哈希",
@@ -168,7 +162,6 @@ export default {
     {
       "id": "参考资料",
       "title": "参考资料",
-      "art": "graph",
       "entries": [
         {
           "title": "C++ STL C++ 标准库",

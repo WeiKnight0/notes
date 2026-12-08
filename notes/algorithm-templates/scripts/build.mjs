@@ -11,6 +11,8 @@ const outputDirectory = path.join(root, 'dist');
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const sourcePattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n+```([a-z0-9+#-]+)\r?\n([\s\S]*?)\r?\n```(?:\r?\n+([\s\S]*?))?\s*$/;
 const assetFiles = ['app.js', 'color-theme.js', 'jszip.min.js', 'styles.css'];
+const interFontFiles = ['inter-latin-wght-normal.woff2', 'inter-latin-wght-italic.woff2'];
+const interFontsDirectory = path.resolve(root, '../../node_modules/@fontsource-variable/inter/files');
 const baseInput = (process.env.SITE_BASE_PATH ?? '/').trim() || '/';
 if (!baseInput.startsWith('/') || baseInput.startsWith('//') || /[?#\\]/.test(baseInput)
     || baseInput.split('/').some((part) => part === '.' || part === '..')) {
@@ -94,10 +96,16 @@ const build = async () => {
     SITE_BASE_PATH: escapeHtml(siteBasePath),
     MAIN_SITE_URL: escapeHtml(mainSiteUrl.href),
   }));
-  await Promise.all(assetFiles.map((filename) => fs.copyFile(
-    path.join(root, 'assets', filename),
-    path.join(outputDirectory, 'assets', filename),
-  )));
+  await Promise.all([
+    ...assetFiles.map((filename) => fs.copyFile(
+      path.join(root, 'assets', filename),
+      path.join(outputDirectory, 'assets', filename),
+    )),
+    ...interFontFiles.map((filename) => fs.copyFile(
+      path.join(interFontsDirectory, filename),
+      path.join(outputDirectory, 'assets', filename),
+    )),
+  ]);
   await Promise.all(templates.map((template) => fs.writeFile(
     path.join(outputDirectory, template.path),
     renderLayout(templateLayout, {

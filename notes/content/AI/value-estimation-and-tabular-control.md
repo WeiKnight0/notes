@@ -3,7 +3,7 @@ title: 价值估计与表格型控制
 date: 2026-09-10T00:00:00
 lang: zh-cn
 page: content
-parent: AI/
+parent: AI/reinforcement-learning/
 ---
 
 ## 动态规划：策略评估、策略迭代与价值迭代

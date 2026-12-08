@@ -40,31 +40,49 @@ test('standalone directories cover every note with valid routes under both site 
 
 test('directories render aligned modules without duplicate numbering and retain prose', () => {
   const home = renderDirectory(directoryPages.find((page) => !page.route), notes, '/notes/');
-  assert.equal(collect(home, 'svg', 'aria-labelledby').length, 8);
+  assert.equal(collect(home, 'svg', 'aria-labelledby').length, 0);
+  assert.equal(collect(home, 'section', 'class').filter((value) => value === 'domain-section').length, 3);
+  assert.deepEqual(
+    collect(home, 'a', 'href').filter((href) => href?.startsWith('#')),
+    ['#cs-fundamentals', '#artificial-intelligence', '#development-practice'],
+  );
+  assert.equal(collect(home, 'a', 'class').filter((value) => value?.includes('subject-card')).length, 14);
+  assert.ok(home.includes('AI 工具与项目'));
+  assert.ok(home.includes('/notes/algorithm-templates/'));
+  assert.ok(!home.includes('domain-overview-link'));
   for (const page of directoryPages.filter((page) => page.route)) {
     const html = renderDirectory(page, notes, '/notes/');
-    const labels = collect(html, 'svg', 'aria-labelledby');
-    assert.equal(new Set(labels).size, labels.length);
+    assert.equal(collect(html, 'svg', 'aria-labelledby').length, 0);
     assert.equal(collect(html, 'section', 'class').filter((value) => value === 'catalog-module').length, page.groups.length);
+    if (page.groups.length > 1) {
+      assert.ok(html.includes('module-nav'));
+      assert.deepEqual(
+        collect(html, 'a', 'href').filter((href) => href?.startsWith('#')),
+        page.groups.map((group) => `#${group.id}`),
+      );
+    } else {
+      assert.ok(!html.includes('module-nav'));
+      assert.ok(!html.includes('module-header'));
+      assert.ok(html.includes('catalog-modules--single'));
+    }
     assert.ok(!html.includes('group-number'));
     assert.ok(!html.includes('note-number'));
     assert.ok(!html.includes('{{base}}'));
   }
-  const ai = renderDirectory(directoryPages.find((page) => page.route === 'AI'), notes, '/notes/');
-  assert.ok(ai.includes('共同基础'));
-  assert.ok(collect(ai, 'section', 'id').includes('机器学习基础'));
   const organization = renderDirectory(directoryPages.find((page) => page.route === 'Computer-Organization'), notes, '/notes/');
   assert.ok(organization.includes('许可说明'));
   assert.ok(organization.includes('/notes/Computer-Organization/SOURCE-LICENSE.txt'));
   assert.ok(!organization.includes('id="来源与许可"'));
   assert.ok(organization.indexOf('catalog-page-note') > organization.lastIndexOf('catalog-module"'));
   const c = renderDirectory(directoryPages.find((page) => page.route === 'C-Language'), notes, '/notes/');
-  assert.ok(c.includes('C90'));
-  assert.ok(c.indexOf('C90') < c.indexOf('Contents'));
+  assert.ok(!c.includes('catalog-introduction'));
   assert.ok(!c.includes('参考文献'));
-  assert.ok(collect(ai, 'section', 'class').includes('catalog-supplement'));
+  for (const page of directoryPages) {
+    assert.ok(!('tags' in page), `${page.route || 'home'} has legacy tags field`);
+  }
   for (const page of directoryPages.filter((page) => page.route)) {
-    assert.ok(page.groups.every((group) => group.entries?.length > 0), `${page.route} has a non-note module`);
+    assert.ok(!('art' in page) && !('color' in page) && !('introHtml' in page) && !('supplements' in page), `${page.route} has legacy directory fields`);
+    assert.ok(page.groups.every((group) => group.entries?.length > 0 && !('art' in group) && !('html' in group)), `${page.route} has a non-note or legacy module`);
   }
 });
 
@@ -73,4 +91,29 @@ test('directory renderer and configuration do not import Markdown processing', a
   assert.ok(!renderer.includes('renderMarkdown'));
   assert.ok(!renderer.includes('parseFragment'));
   assert.ok(!sources.includes('index.md'));
+});
+
+
+test('AI subjects are standalone top-level directories with direct home cards', async () => {
+  assert.equal(directoryPages.find((page) => page.route === 'AI'), undefined);
+  const aiDirectories = directoryPages.filter((page) => page.route.startsWith('AI/'));
+  assert.equal(aiDirectories.length, 6);
+  for (const base of ['/notes/', '/']) {
+    const home = renderDirectory(directoryPages.find((page) => !page.route), notes, base);
+    const homeLinks = collect(home, 'a', 'href');
+    assert.ok(!homeLinks.includes(`${base}AI/`));
+    for (const page of aiDirectories) {
+      assert.ok(homeLinks.includes(`${base}${page.route}/`));
+      const html = renderDirectory(page, notes, base);
+      assert.ok(collect(html, 'a', 'href').includes(base));
+      assert.ok(!collect(html, 'a', 'href').includes(`${base}AI/`));
+      assert.ok(html.includes(`${page.groups[0].entries.length} notes`));
+    }
+  }
+  for (const page of aiDirectories) {
+    for (const entry of page.groups.flatMap((group) => group.entries)) {
+      const source = await fs.readFile(path.join(content, `${entry.route}.md`), 'utf8');
+      assert.ok(source.split('---')[1].includes(`parent: ${page.route}/`), entry.route);
+    }
+  }
 });

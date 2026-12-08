@@ -4,17 +4,10 @@ export default {
   "date": "2026-09-02T00:00:00",
   "label": "COMPUTER ORGANIZATION",
   "description": "数据表示、存储系统、指令与处理器，理解硬件的运行机制。",
-  "art": "chip",
-  "color": "#aa8052",
-  "tags": [
-    "Computer Organization",
-    408
-  ],
   "groups": [
     {
       "id": "基础与数据",
       "title": "基础与数据",
-      "art": "chip",
       "entries": [
         {
           "title": "计算机系统概述",
@@ -37,7 +30,6 @@ export default {
     {
       "id": "存储与指令",
       "title": "存储与指令",
-      "art": "chip",
       "entries": [
         {
           "title": "主存储器",
@@ -60,7 +52,6 @@ export default {
     {
       "id": "中央处理器",
       "title": "中央处理器",
-      "art": "chip",
       "entries": [
         {
           "title": "指令执行与数据通路",
@@ -83,7 +74,6 @@ export default {
     {
       "id": "总线与输入输出",
       "title": "总线与输入输出",
-      "art": "chip",
       "entries": [
         {
           "title": "系统总线",
