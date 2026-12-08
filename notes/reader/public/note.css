@@ -6,7 +6,7 @@
     --shell-muted: 89 111 107;
     --shell-border: 22 79 74;
     --shell-accent: 36 131 123;
-    --shell-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    --shell-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     --navbar-height: 4rem;
     --note-anchor-offset: calc(var(--navbar-height) + 1.5rem);
     /* Cyan 600 for light surfaces; Cyan 400 for dark surfaces. */
@@ -132,7 +132,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    font-family: 'Times New Roman', '宋体', sans-serif;
+    font-family: var(--shell-font);
     color: var(--text-color);
     background-color: rgb(var(--shell-bg));
     line-height: 1.6;
@@ -1853,9 +1853,7 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
 
 @media screen {
     body.content-page {
-        --shell-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
         --reader-line: rgb(var(--shell-border) / 0.14);
-        --reader-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
         font-family: var(--shell-font);
         font-size: 16px;
         line-height: 1.95;
@@ -1888,12 +1886,15 @@ html[data-notes-outline="collapsed"] .directory-page .note-outline {
     }
 
     .content-page .chapter-content :is(h1, h2, h3, h4, h5, h6) {
+        font-family: var(--shell-font);
         color: var(--text-color);
         letter-spacing: 0;
     }
 
     .content-page .chapter-content h1 {
-        font: 500 1.85rem/1.6 var(--reader-serif);
+        font-size: 1.85rem;
+        font-weight: 500;
+        line-height: 1.6;
         margin: 2.5rem 0 1.2rem;
         padding-bottom: 0.4rem;
         border-bottom: 1px solid var(--reader-line);
