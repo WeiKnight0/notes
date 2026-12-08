@@ -7,13 +7,10 @@ export const aiSubjects = [
     "date": "2026-09-10T00:00:00",
     "label": "MACHINE LEARNING",
     "description": "机器学习理论、学习范式、线性回归与分类。",
-    "art": "graph",
-    "tags": [],
     "groups": [
       {
         "id": "机器学习基础",
         "title": "机器学习基础",
-        "art": "neural",
         "entries": [
           {
             "title": "机器学习理论",
@@ -37,13 +34,10 @@ export const aiSubjects = [
     "date": "2026-09-10T00:00:00",
     "label": "NEURAL NETWORKS",
     "description": "神经网络训练、视觉模型、序列建模与 Transformer。",
-    "art": "neural",
-    "tags": [],
     "groups": [
       {
         "id": "神经网络",
         "title": "神经网络",
-        "art": "neural",
         "entries": [
           {
             "title": "神经网络基础与训练机制",
@@ -71,8 +65,6 @@ export const aiSubjects = [
     "date": "2026-09-10T00:00:00",
     "label": "NATURAL LANGUAGE PROCESSING",
     "description": "CS224N 自然语言处理课程笔记。",
-    "art": "language",
-    "tags": [],
     "groups": [cs224n]
   },
   {
@@ -81,13 +73,10 @@ export const aiSubjects = [
     "date": "2026-09-10T00:00:00",
     "label": "MULTIMODAL LEARNING",
     "description": "图文对齐、跨模态融合与视觉语言模型。",
-    "art": "layers",
-    "tags": [],
     "groups": [
       {
         "id": "多模态学习",
         "title": "多模态学习",
-        "art": "neural",
         "entries": [
           {
             "title": "多模态任务与评价",
@@ -111,13 +100,10 @@ export const aiSubjects = [
     "date": "2026-09-10T00:00:00",
     "label": "REINFORCEMENT LEARNING",
     "description": "从多臂老虎机、价值估计到深度强化学习与策略梯度。",
-    "art": "network",
-    "tags": [],
     "groups": [
       {
         "id": "强化学习",
         "title": "强化学习",
-        "art": "neural",
         "entries": [
           {
             "title": "强化学习基础",
@@ -149,13 +135,10 @@ export const aiSubjects = [
     "date": "2026-09-10T00:00:00",
     "label": "TOOLS & PROJECTS",
     "description": "NumPy、PyTorch 与多模态模型项目实践。",
-    "art": "code",
-    "tags": [],
     "groups": [
       {
         "id": "工具与项目",
         "title": "工具与项目",
-        "art": "neural",
         "entries": [
           {
             "title": "NumPy 与 PyTorch",

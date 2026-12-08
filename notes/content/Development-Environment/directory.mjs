@@ -4,14 +4,10 @@ export default {
   "date": "2026-09-22",
   "label": "DEVELOPMENT ENVIRONMENT",
   "description": "Linux、Conda 与 Docker，记录开发工具的配置和使用。",
-  "art": "terminal",
-  "color": "#648b81",
-  "tags": [],
   "groups": [
     {
       "id": "development-environment-开发环境",
       "title": "Development Environment 开发环境",
-      "art": "terminal",
       "entries": [
         {
           "title": "How to Prepare Your New Linux System",

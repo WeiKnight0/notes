@@ -140,14 +140,6 @@ function wideLayout(frontMatter) {
   throw new Error(`Unsupported wide layout value: ${value}`);
 }
 
-function tags(frontMatter) {
-  const block = frontMatter.match(/^tags:\s*\r?\n((?:\s+-\s+.*(?:\r?\n|$))*)/m);
-  if (!block) return [];
-  return block[1].split(/\r?\n/)
-    .map((line) => line.replace(/^\s+-\s+/, '').trim())
-    .filter(Boolean);
-}
-
 function parseMarkdown(markdown) {
   const match = FRONT_MATTER.exec(markdown);
   if (!match) throw new Error('Note front matter is required');
@@ -158,7 +150,6 @@ function parseMarkdown(markdown) {
     page: pageKind(match[1]),
     wide: wideLayout(match[1]),
     parent: optionalScalar(match[1], 'parent'),
-    tags: tags(match[1]),
     body: markdown.slice(match[0].length),
   };
 }
@@ -219,12 +210,6 @@ function renderMetadata(note, path) {
     { dateStyle: 'long' },
   ).format(new Date(note.date));
   element('#note-language').textContent = languageLabel(note.lang);
-  element('#note-tags').replaceChildren(...note.tags.map((tag) => {
-    const item = document.createElement('span');
-    item.className = 'tag';
-    item.textContent = tag;
-    return item;
-  }));
   document.querySelectorAll('[data-notes-back]').forEach((link) => {
     link.href = note.parent ? siteHref(note.parent) : noteParent(path);
     link.hidden = /^(?:index\.(?:md|mdx))$/i.test(path);

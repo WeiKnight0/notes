@@ -52,9 +52,19 @@ test('directories render aligned modules without duplicate numbering and retain 
   assert.ok(!home.includes('domain-overview-link'));
   for (const page of directoryPages.filter((page) => page.route)) {
     const html = renderDirectory(page, notes, '/notes/');
-    const labels = collect(html, 'svg', 'aria-labelledby');
-    assert.equal(new Set(labels).size, labels.length);
+    assert.equal(collect(html, 'svg', 'aria-labelledby').length, 0);
     assert.equal(collect(html, 'section', 'class').filter((value) => value === 'catalog-module').length, page.groups.length);
+    if (page.groups.length > 1) {
+      assert.ok(html.includes('module-nav'));
+      assert.deepEqual(
+        collect(html, 'a', 'href').filter((href) => href?.startsWith('#')),
+        page.groups.map((group) => `#${group.id}`),
+      );
+    } else {
+      assert.ok(!html.includes('module-nav'));
+      assert.ok(!html.includes('module-header'));
+      assert.ok(html.includes('catalog-modules--single'));
+    }
     assert.ok(!html.includes('group-number'));
     assert.ok(!html.includes('note-number'));
     assert.ok(!html.includes('{{base}}'));
@@ -65,11 +75,14 @@ test('directories render aligned modules without duplicate numbering and retain 
   assert.ok(!organization.includes('id="来源与许可"'));
   assert.ok(organization.indexOf('catalog-page-note') > organization.lastIndexOf('catalog-module"'));
   const c = renderDirectory(directoryPages.find((page) => page.route === 'C-Language'), notes, '/notes/');
-  assert.ok(c.includes('C90'));
-  assert.ok(c.indexOf('C90') < c.indexOf('Contents'));
+  assert.ok(!c.includes('catalog-introduction'));
   assert.ok(!c.includes('参考文献'));
+  for (const page of directoryPages) {
+    assert.ok(!('tags' in page), `${page.route || 'home'} has legacy tags field`);
+  }
   for (const page of directoryPages.filter((page) => page.route)) {
-    assert.ok(page.groups.every((group) => group.entries?.length > 0), `${page.route} has a non-note module`);
+    assert.ok(!('art' in page) && !('color' in page) && !('introHtml' in page) && !('supplements' in page), `${page.route} has legacy directory fields`);
+    assert.ok(page.groups.every((group) => group.entries?.length > 0 && !('art' in group) && !('html' in group)), `${page.route} has a non-note or legacy module`);
   }
 });
 

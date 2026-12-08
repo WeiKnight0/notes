@@ -4,18 +4,10 @@ export default {
   "date": "2026-08-27",
   "label": "C PROGRAMMING",
   "description": "类型、指针、内存与程序组织，结合代码掌握 C 语言基础。",
-  "art": "code",
-  "color": "#5f83ad",
-  "tags": [
-    "C",
-    "Programming",
-    "Exam"
-  ],
   "groups": [
     {
       "id": "c语言核心",
       "title": "C语言核心",
-      "art": "code",
       "entries": [
         {
           "title": "程序、类型、作用域与存储期",
@@ -54,7 +46,6 @@ export default {
     {
       "id": "考试复习",
       "title": "考试复习",
-      "art": "code",
       "entries": [
         {
           "title": "易错点、程序跟踪与答题方法",
@@ -66,6 +57,5 @@ export default {
         }
       ]
     }
-  ],
-  "introHtml": "<p>笔记默认采用 C90 写法；C99、C11、C23 新增功能会单独标明，使用时请确认编译环境与考试要求。</p>"
+  ]
 };

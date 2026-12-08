@@ -289,20 +289,6 @@ body {
     gap: 0.35rem;
 }
 
-.chapter-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-}
-
-.chapter-tags .tag {
-    background: rgb(var(--shell-border) / 0.055);
-    padding: 0.25rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    overflow-wrap: anywhere;
-}
-
 /* 内容区域 */
 .content-section {
     flex: 1;
@@ -1014,9 +1000,7 @@ figure.highlight figcaption a:hover {
     }
 
     .chapter-meta,
-    .chapter-meta *,
-    .chapter-tags,
-    .tag {
+    .chapter-meta * {
         color: #555555 !important;
         background: transparent !important;
         box-shadow: none;

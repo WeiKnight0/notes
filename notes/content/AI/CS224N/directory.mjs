@@ -1,7 +1,6 @@
 export default {
   "id": "cs224n",
   "title": "自然语言处理（CS224N）",
-  "art": "language",
   "entries": [
     {
       "title": "1. 词向量入门（Introduction and Word Vectors）",
