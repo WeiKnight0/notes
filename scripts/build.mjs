@@ -139,18 +139,18 @@ await fs.writeFile(path.join(output, '404.html'), `<!doctype html>
   <meta name="color-scheme" content="light dark">
   <title>Page not found | WeiKnight Notes</title>
   <style>
-    :root{color-scheme:light dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#24352d;background:#f4f5f1;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    :root{color-scheme:light dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#263735;background:#fdfefd;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
     *{box-sizing:border-box}
-    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(ellipse at 50% 0%,#e7eee7 0,transparent 52%),#f4f5f1}
-    main{width:min(100%,34rem);padding:clamp(2rem,7vw,4rem);border:1px solid #dce3dc;border-radius:1.5rem;background:rgba(255,255,255,.88);box-shadow:0 24px 70px rgba(35,55,43,.08)}
-    .brand{margin:0 0 3rem;font-size:.9rem;font-weight:650;letter-spacing:.01em;color:#43584b}
-    .code{margin:0;color:#9aab9e;font-size:clamp(5rem,18vw,8rem);font-weight:700;letter-spacing:-.09em;line-height:.85}
+    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(ellipse at 50% 0%,#ddf1e4 0,transparent 52%),#fdfefd}
+    main{width:min(100%,34rem);padding:clamp(2rem,7vw,4rem);border:1px solid #cbded7;border-radius:1.5rem;background:rgba(255,255,255,.88);box-shadow:0 24px 70px rgba(35,55,43,.08)}
+    .brand{margin:0 0 3rem;font-size:.9rem;font-weight:650;letter-spacing:.01em;color:#46655e}
+    .code{margin:0;color:#24837b;font-size:clamp(5rem,18vw,8rem);font-weight:700;letter-spacing:-.09em;line-height:.85}
     h1{margin:1.5rem 0 .6rem;font-size:clamp(1.65rem,5vw,2.2rem);letter-spacing:-.045em}
-    .message{max-width:27rem;margin:0;color:#66736a;font-size:1rem;line-height:1.75}
-    a{display:inline-flex;align-items:center;gap:.65rem;margin-top:2rem;padding:.8rem 1.1rem;border:1px solid #315b49;border-radius:999px;background:#315b49;color:#fff;font-size:.95rem;font-weight:650;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
-    a:hover{transform:translateY(-1px);border-color:#244735;background:#244735}
-    a:focus-visible{outline:3px solid #91ad98;outline-offset:3px}
-    @media(prefers-color-scheme:dark){:root{color:#e5ece6;background:#202622}body{background:radial-gradient(ellipse at 50% 0%,#303b33 0,transparent 52%),#202622}main{border-color:#3d4a40;background:rgba(39,47,41,.9);box-shadow:0 24px 70px rgba(0,0,0,.18)}.brand{color:#b5c7b9}.code{color:#607a68}.message{color:#b3beb5}a{border-color:#a4c5aa;background:#a4c5aa;color:#1d2921}a:hover{border-color:#bad5bf;background:#bad5bf}}
+    .message{max-width:27rem;margin:0;color:#596f6b;font-size:1rem;line-height:1.75}
+    a{display:inline-flex;align-items:center;gap:.65rem;margin-top:2rem;padding:.8rem 1.1rem;border:1px solid #24837b;border-radius:999px;background:#24837b;color:#fff;font-size:.95rem;font-weight:650;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+    a:hover{transform:translateY(-1px);border-color:#1c6c66;background:#1c6c66}
+    a:focus-visible{outline:3px solid #3aa99f;outline-offset:3px}
+    @media(prefers-color-scheme:dark){:root{color:#e0ebe7;background:#122f2c}body{background:radial-gradient(ellipse at 50% 0%,#1d423d 0,transparent 52%),#122f2c}main{border-color:#345a53;background:rgba(22,53,49,.9);box-shadow:0 24px 70px rgba(0,0,0,.18)}.brand{color:#b4d0c6}.code{color:#3aa99f}.message{color:#a1bdb5}a{border-color:#3aa99f;background:#3aa99f;color:#122f2c}a:hover{border-color:#87d3c3;background:#87d3c3}}
   </style>
 </head>
 <body>

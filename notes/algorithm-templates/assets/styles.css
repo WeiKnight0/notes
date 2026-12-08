@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --bg: #f7f9f8;
+  --bg: #fdfefd;
   --panel: #ffffff;
-  --panel-soft: #eef2f1;
-  --panel-subtle: #f4f6f5;
+  --panel-soft: #eaf5f1;
+  --panel-subtle: #f0f7f4;
   --text: #263735;
-  --muted: #5f706e;
-  --line: #dce3e0;
-  --primary: #136f63;
-  --primary-dark: #0e594f;
-  --primary-soft: #e9f3ef;
+  --muted: #596f6b;
+  --line: #cbded7;
+  --primary: #24837b;
+  --primary-dark: #1c6c66;
+  --primary-soft: #ddf1e4;
   --button-text: #ffffff;
-  --code-bg: #f1f4f6;
-  --code-text: #30404e;
+  --code-bg: #f0f7f4;
+  --code-text: #263735;
   --header-bg: rgba(255, 255, 255, 0.96);
   --radius: 8px;
   --mono: Consolas, Menlo, Monaco, "Ubuntu Mono", "Courier New", monospace;
@@ -21,20 +21,20 @@
 
 :root[data-color-theme='dark'] {
   color-scheme: dark;
-  --bg: #202226;
-  --panel: #26292e;
-  --panel-soft: #30353d;
-  --panel-subtle: #2b3037;
-  --text: #c6cbd3;
-  --muted: #a4adb8;
-  --line: #414750;
-  --primary: #8fbdcb;
-  --primary-dark: #afd0da;
-  --primary-soft: #303f48;
-  --button-text: #202b30;
-  --code-bg: #25282e;
-  --code-text: #c3c9d2;
-  --header-bg: rgba(38, 41, 46, 0.96);
+  --bg: #122f2c;
+  --panel: #163531;
+  --panel-soft: #25554e;
+  --panel-subtle: #1d423d;
+  --text: #e0ebe7;
+  --muted: #a1bdb5;
+  --line: #345a53;
+  --primary: #3aa99f;
+  --primary-dark: #87d3c3;
+  --primary-soft: #1d423d;
+  --button-text: #122f2c;
+  --code-bg: #15332f;
+  --code-text: #d4e5dd;
+  --header-bg: rgba(22, 53, 49, 0.96);
 }
 
 * { box-sizing: border-box; }

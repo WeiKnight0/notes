@@ -1,18 +1,20 @@
 :root {
     color-scheme: light;
-    --shell-bg: 247 249 248;
+    --shell-bg: 253 254 253;
     --shell-surface: 255 255 255;
-    --shell-text: 29 45 43;
-    --shell-muted: 86 105 103;
-    --shell-border: 37 72 68;
-    --shell-accent: 19 111 99;
+    --shell-text: 38 55 53;
+    --shell-muted: 89 111 107;
+    --shell-border: 22 79 74;
+    --shell-accent: 36 131 123;
     --shell-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
     --navbar-height: 4rem;
     --note-anchor-offset: calc(var(--navbar-height) + 1.5rem);
-    --primary-color: #136f63;
-    --secondary-color: #5f706e;
+    /* Cyan 600 for light surfaces; Cyan 400 for dark surfaces. */
+    --primary-color: #24837b;
+    --primary-hover: #1c6c66;
+    --secondary-color: #596f6b;
     --text-color: #263735;
-    --light-bg: #edf3f0;
+    --light-bg: #eaf5f1;
     --white: #ffffff;
     --border-radius: 8px;
     --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -20,16 +22,16 @@
     --code-font: "Consolas", "Menlo", "Ubuntu Mono", "DejaVu Sans Mono", "Monaco", "Roboto Mono", "Courier New", monospace;
 
     /* 代码高亮特定颜色 */
-    --code-bg: #000a2008;
-    --code-text: #333333;
-    --code-border: #444c56;
-    --code-line-number: #768390;
-    --code-line-highlight: rgba(99, 110, 123, 0.4);
-    --code-toolbar-bg: #edf3f8;
-    --code-toolbar-border: #d8e1ec;
-    --code-toolbar-text: #42546a;
+    --code-bg: #164f4a08;
+    --code-text: #263735;
+    --code-border: #345a53;
+    --code-line-number: #596f6b;
+    --code-line-highlight: rgba(36, 131, 123, 0.12);
+    --code-toolbar-bg: #eaf5f1;
+    --code-toolbar-border: #cbded7;
+    --code-toolbar-text: #46655e;
     --code-control-bg: #ffffff;
-    --code-control-hover: #dfe9f5;
+    --code-control-hover: #d6ebe3;
     --code-control-success: #287a52;
     --code-control-error: #b42318;
 
@@ -55,29 +57,30 @@
 /* 暗黑模式变量 */
 [data-theme="dark"] {
     color-scheme: dark;
-    --shell-bg: 32 34 38;
-    --shell-surface: 38 41 46;
-    --shell-text: 211 215 221;
-    --shell-muted: 164 173 184;
-    --shell-border: 173 184 198;
-    --shell-accent: 143 189 203;
-    --primary-color: #8fbdcb;
-    --secondary-color: #a4adb8;
-    --text-color: #c6cbd3;
-    --light-bg: #2b3037;
-    --white: #26292e;
+    --shell-bg: 18 47 44;
+    --shell-surface: 22 53 49;
+    --shell-text: 224 235 231;
+    --shell-muted: 161 189 181;
+    --shell-border: 135 211 195;
+    --shell-accent: 58 169 159;
+    --primary-color: #3aa99f;
+    --primary-hover: #87d3c3;
+    --secondary-color: #a1bdb5;
+    --text-color: #e0ebe7;
+    --light-bg: #1d423d;
+    --white: #163531;
 
     /* 代码高亮特定颜色 */
-    --code-bg: #25282e;
-    --code-text: #c3c9d2;
-    --code-border: #444c56;
-    --code-line-number: #939daa;
-    --code-line-highlight: rgba(143, 158, 177, 0.12);
-    --code-toolbar-bg: #20252d;
-    --code-toolbar-border: #3b424d;
-    --code-toolbar-text: #b8c2cf;
-    --code-control-bg: #2d333d;
-    --code-control-hover: #39414d;
+    --code-bg: #15332f;
+    --code-text: #d4e5dd;
+    --code-border: #345a53;
+    --code-line-number: #91aea5;
+    --code-line-highlight: rgba(58, 169, 159, 0.12);
+    --code-toolbar-bg: #122f2c;
+    --code-toolbar-border: #345a53;
+    --code-toolbar-text: #b4d0c6;
+    --code-control-bg: #1d423d;
+    --code-control-hover: #25554e;
     --code-control-success: #75c69b;
     --code-control-error: #ff8d85;
 
@@ -86,7 +89,7 @@
     --code-type: #e5c07b;
     --code-string: #98c379;
     --code-number: #d19a66;
-    --code-comment: #939daa;
+    --code-comment: #91aea5;
     --code-function: #61afef;
     --code-constant: #56b6c2;
     --code-tag: #e06c75;
@@ -424,7 +427,7 @@ body {
 }
 
 .chapter-content a:hover {
-    color: #3a5a8f;
+    color: var(--primary-hover);
     border-bottom-style: solid;
 }
 
@@ -452,7 +455,7 @@ code {
     word-break: normal;
     display: inline-block;
     /* 防止代码片段被分割 */
-    color: #245bad;
+    color: var(--primary-color);
 }
 
 [data-theme="dark"] code {
@@ -461,7 +464,7 @@ code {
     word-break: normal;
     display: inline-block;
     /* 防止代码片段被分割 */
-    color: #6d8cc7;
+    color: var(--primary-color);
 }
 
 /* ===== 代码块核心样式 ===== */
@@ -556,7 +559,7 @@ table tr:last-child td {
 }
 
 [data-theme="dark"] .chapter-content a:hover {
-    color: #b0d2dd;
+    color: var(--primary-hover);
 }
 
 /* 响应式优化 */
