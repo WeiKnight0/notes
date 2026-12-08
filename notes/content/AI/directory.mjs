@@ -3,7 +3,6 @@ import cs224n from './CS224N/directory.mjs';
 export const aiSubjects = [
   {
     "route": "AI/machine-learning",
-    "parent": "AI",
     "title": "机器学习基础",
     "date": "2026-09-10T00:00:00",
     "label": "MACHINE LEARNING",
@@ -34,7 +33,6 @@ export const aiSubjects = [
   },
   {
     "route": "AI/neural-networks",
-    "parent": "AI",
     "title": "神经网络",
     "date": "2026-09-10T00:00:00",
     "label": "NEURAL NETWORKS",
@@ -69,7 +67,6 @@ export const aiSubjects = [
   },
   {
     "route": "AI/CS224N",
-    "parent": "AI",
     "title": "自然语言处理（CS224N）",
     "date": "2026-09-10T00:00:00",
     "label": "NATURAL LANGUAGE PROCESSING",
@@ -80,7 +77,6 @@ export const aiSubjects = [
   },
   {
     "route": "AI/multimodal",
-    "parent": "AI",
     "title": "多模态学习",
     "date": "2026-09-10T00:00:00",
     "label": "MULTIMODAL LEARNING",
@@ -111,7 +107,6 @@ export const aiSubjects = [
   },
   {
     "route": "AI/reinforcement-learning",
-    "parent": "AI",
     "title": "强化学习",
     "date": "2026-09-10T00:00:00",
     "label": "REINFORCEMENT LEARNING",
@@ -150,8 +145,7 @@ export const aiSubjects = [
   },
   {
     "route": "AI/tools-and-projects",
-    "parent": "AI",
-    "title": "工具与项目",
+    "title": "AI 工具与项目",
     "date": "2026-09-10T00:00:00",
     "label": "TOOLS & PROJECTS",
     "description": "NumPy、PyTorch 与多模态模型项目实践。",
@@ -180,23 +174,3 @@ export const aiSubjects = [
     ]
   }
 ];
-
-export default {
-  "route": "AI",
-  "title": "人工智能",
-  "date": "2026-09-10T00:00:00",
-  "label": "ARTIFICIAL INTELLIGENCE",
-  "description": "机器学习基础、神经网络、语言模型、多模态与强化学习。",
-  "art": "neural",
-  "color": "#77885c",
-  "tags": [],
-  "groups": [],
-  "supplements": [
-    {
-      "id": "阅读路线",
-      "title": "阅读路线",
-      "html": "<ul>\n<li><strong>共同基础</strong>：机器学习理论 → 线性回归与分类 → 神经网络基础与训练机制；NumPy 与 PyTorch 可配合模型实现阅读。</li>\n<li><strong>语言模型</strong>：循环网络与序列建模 → Attention 与 Transformer → CS224N 各讲笔记。</li>\n<li><strong>多模态</strong>：卷积网络与视觉模型、Attention 与 Transformer → 学习范式中的对比学习 → CLIP 与图文对齐 → 图文融合与视觉语言模型；结合多模态任务与评价及项目实践。</li>\n<li><strong>强化学习</strong>：强化学习基础 → 多臂老虎机 → 价值估计与表格型控制 → DQN → 策略梯度与 Actor–Critic。</li>\n</ul>"
-    }
-  ],
-  "layout": "cards"
-};

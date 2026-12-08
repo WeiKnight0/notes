@@ -40,7 +40,16 @@ test('standalone directories cover every note with valid routes under both site 
 
 test('directories render aligned modules without duplicate numbering and retain prose', () => {
   const home = renderDirectory(directoryPages.find((page) => !page.route), notes, '/notes/');
-  assert.equal(collect(home, 'svg', 'aria-labelledby').length, 8);
+  assert.equal(collect(home, 'svg', 'aria-labelledby').length, 0);
+  assert.equal(collect(home, 'section', 'class').filter((value) => value === 'domain-section').length, 3);
+  assert.deepEqual(
+    collect(home, 'a', 'href').filter((href) => href?.startsWith('#')),
+    ['#cs-fundamentals', '#artificial-intelligence', '#development-practice'],
+  );
+  assert.equal(collect(home, 'a', 'class').filter((value) => value?.includes('subject-card')).length, 14);
+  assert.ok(home.includes('AI 工具与项目'));
+  assert.ok(home.includes('/notes/algorithm-templates/'));
+  assert.ok(!home.includes('domain-overview-link'));
   for (const page of directoryPages.filter((page) => page.route)) {
     const html = renderDirectory(page, notes, '/notes/');
     const labels = collect(html, 'svg', 'aria-labelledby');
@@ -50,11 +59,6 @@ test('directories render aligned modules without duplicate numbering and retain 
     assert.ok(!html.includes('note-number'));
     assert.ok(!html.includes('{{base}}'));
   }
-  const ai = renderDirectory(directoryPages.find((page) => page.route === 'AI'), notes, '/notes/');
-  assert.ok(ai.includes('共同基础'));
-  assert.ok(ai.includes('机器学习基础'));
-  assert.ok(ai.includes('subject-grid'));
-  assert.equal(collect(ai, 'a', 'class').filter((value) => value === 'subject-card').length, 6);
   const organization = renderDirectory(directoryPages.find((page) => page.route === 'Computer-Organization'), notes, '/notes/');
   assert.ok(organization.includes('许可说明'));
   assert.ok(organization.includes('/notes/Computer-Organization/SOURCE-LICENSE.txt'));
@@ -64,7 +68,6 @@ test('directories render aligned modules without duplicate numbering and retain 
   assert.ok(c.includes('C90'));
   assert.ok(c.indexOf('C90') < c.indexOf('Contents'));
   assert.ok(!c.includes('参考文献'));
-  assert.ok(collect(ai, 'section', 'class').includes('catalog-supplement'));
   for (const page of directoryPages.filter((page) => page.route)) {
     assert.ok(page.groups.every((group) => group.entries?.length > 0), `${page.route} has a non-note module`);
   }
@@ -78,21 +81,23 @@ test('directory renderer and configuration do not import Markdown processing', a
 });
 
 
-test('AI subjects have dedicated pages, correct parents and note navigation', async () => {
-  const children = directoryPages.filter((page) => page.parent === 'AI');
-  assert.equal(children.length, 6);
+test('AI subjects are standalone top-level directories with direct home cards', async () => {
+  assert.equal(directoryPages.find((page) => page.route === 'AI'), undefined);
+  const aiDirectories = directoryPages.filter((page) => page.route.startsWith('AI/'));
+  assert.equal(aiDirectories.length, 6);
   for (const base of ['/notes/', '/']) {
     const home = renderDirectory(directoryPages.find((page) => !page.route), notes, base);
-    const ai = renderDirectory(directoryPages.find((page) => page.route === 'AI'), notes, base);
-    for (const page of children) {
-      assert.ok(!collect(home, 'a', 'href').includes(`${base}${page.route}/`));
-      assert.ok(collect(ai, 'a', 'href').includes(`${base}${page.route}/`));
+    const homeLinks = collect(home, 'a', 'href');
+    assert.ok(!homeLinks.includes(`${base}AI/`));
+    for (const page of aiDirectories) {
+      assert.ok(homeLinks.includes(`${base}${page.route}/`));
       const html = renderDirectory(page, notes, base);
-      assert.ok(collect(html, 'a', 'href').includes(`${base}AI/`));
+      assert.ok(collect(html, 'a', 'href').includes(base));
+      assert.ok(!collect(html, 'a', 'href').includes(`${base}AI/`));
       assert.ok(html.includes(`${page.groups[0].entries.length} notes`));
     }
   }
-  for (const page of children) {
+  for (const page of aiDirectories) {
     for (const entry of page.groups.flatMap((group) => group.entries)) {
       const source = await fs.readFile(path.join(content, `${entry.route}.md`), 'utf8');
       assert.ok(source.split('---')[1].includes(`parent: ${page.route}/`), entry.route);

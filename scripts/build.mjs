@@ -126,7 +126,7 @@ const redirects = JSON.parse(await fs.readFile(path.join(root, 'notes/redirects.
 for (const [oldRoute, target] of Object.entries(redirects)) {
   if (routes.has(oldRoute)) continue;
   const [targetRoute, fragment] = target.split('#');
-  const targetUrl = publicPath(base, targetRoute + '/') + (fragment ? `#${fragment}` : '');
+  const targetUrl = publicPath(base, targetRoute ? `${targetRoute}/` : '') + (fragment ? `#${fragment}` : '');
   const destination = path.join(output, oldRoute, 'index.html');
   await fs.mkdir(path.dirname(destination), { recursive: true });
   await fs.writeFile(destination, '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>笔记已迁移</title><link rel="canonical" href="' + escapeHtml(targetUrl) + '"><script>location.replace(' + JSON.stringify(targetUrl) + ')</script><p><a href="' + escapeHtml(targetUrl) + '">前往笔记</a></p></html>');
