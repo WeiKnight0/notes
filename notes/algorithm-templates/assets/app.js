@@ -230,6 +230,8 @@ async function downloadSiteZip() {
   const files = [
     'index.html',
     'assets/styles.css',
+    'assets/inter-latin-wght-normal.woff2',
+    'assets/inter-latin-wght-italic.woff2',
     'assets/color-theme.js',
     'assets/jszip.min.js',
     'assets/app.js',

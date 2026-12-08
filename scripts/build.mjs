@@ -63,6 +63,10 @@ await fs.copyFile(path.join(root, 'favicon.ico'), path.join(output, 'favicon.ico
 await fs.copyFile(path.join(root, 'notes-mark.svg'), path.join(output, 'notes-mark.svg'));
 const readerRoot = path.join(root, 'notes/reader/dist');
 await fs.cp(readerRoot, path.join(output, 'notes-reader'), { recursive: true });
+const interFontsRoot = path.join(root, 'node_modules/@fontsource-variable/inter/files');
+for (const fontFile of ['inter-latin-wght-normal.woff2', 'inter-latin-wght-italic.woff2']) {
+  await fs.copyFile(path.join(interFontsRoot, fontFile), path.join(output, 'notes-reader', fontFile));
+}
 const reader = await fs.readFile(path.join(readerRoot, 'index.html'), 'utf8');
 await fs.rm(path.join(output, 'notes-reader/index.html'));
 for (const note of notes) {
@@ -139,7 +143,8 @@ await fs.writeFile(path.join(output, '404.html'), `<!doctype html>
   <meta name="color-scheme" content="light dark">
   <title>Page not found | WeiKnight Notes</title>
   <style>
-    :root{color-scheme:light dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#263735;background:#fdfefd;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url("${escapeHtml(publicPath(base, 'notes-reader/inter-latin-wght-normal.woff2'))}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    :root{color-scheme:light dark;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:#263735;background:#fdfefd;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
     *{box-sizing:border-box}
     body{min-height:100vh;margin:0;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(ellipse at 50% 0%,#ddf1e4 0,transparent 52%),#fdfefd}
     main{width:min(100%,34rem);padding:clamp(2rem,7vw,4rem);border:1px solid #cbded7;border-radius:1.5rem;background:rgba(255,255,255,.88);box-shadow:0 24px 70px rgba(35,55,43,.08)}
