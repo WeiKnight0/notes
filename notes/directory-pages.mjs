@@ -8,6 +8,8 @@ import subject6 from './content/C-Language/directory.mjs';
 import { aiSubjects } from './content/AI/directory.mjs';
 import subject9 from './content/Development-Environment/directory.mjs';
 import interviewDatabase from './content/Interview/Database/directory.mjs';
+import interviewCsFundamentals from './content/Interview/CS-Fundamentals/directory.mjs';
+import interviewPython from './content/Interview/Python/directory.mjs';
 
 export const directoryPages = [
   home,
@@ -20,4 +22,6 @@ export const directoryPages = [
   ...aiSubjects,
   subject9,
   interviewDatabase,
+  interviewCsFundamentals,
+  interviewPython,
 ];

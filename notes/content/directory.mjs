@@ -55,7 +55,9 @@ export default {
       "description": "技术面试高频考点、核心原理速查与常见追问整理。",
       "emptyText": "内容持续整理中，后续将按技术方向陆续补充面试专题。",
       "items": [
-        { "route": "Interview/Database" }
+        { "route": "Interview/CS-Fundamentals" },
+        { "route": "Interview/Database" },
+        { "route": "Interview/Python" }
       ]
     }
   ],
