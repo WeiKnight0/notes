@@ -10,6 +10,7 @@ import subject9 from './content/Development-Environment/directory.mjs';
 import interviewDatabase from './content/Interview/Database/directory.mjs';
 import interviewCsFundamentals from './content/Interview/CS-Fundamentals/directory.mjs';
 import interviewPython from './content/Interview/Python/directory.mjs';
+import interviewAiAgent from './content/Interview/AI-Agent/directory.mjs';
 
 export const directoryPages = [
   home,
@@ -24,4 +25,5 @@ export const directoryPages = [
   interviewDatabase,
   interviewCsFundamentals,
   interviewPython,
+  interviewAiAgent,
 ];
