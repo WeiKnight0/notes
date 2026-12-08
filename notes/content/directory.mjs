@@ -47,6 +47,16 @@ export default {
           "description": "面向 LeetCode 和面试刷题的 C++ 算法模板，支持分类检索与复制。"
         }
       ]
+    },
+    {
+      "id": "interview-prep",
+      "eyebrow": "INTERVIEW PREP",
+      "title": "面试八股",
+      "description": "技术面试高频考点、核心原理速查与常见追问整理。",
+      "emptyText": "内容持续整理中，后续将按技术方向陆续补充面试专题。",
+      "items": [
+        { "route": "Interview/Database" }
+      ]
     }
   ],
   "resources": [

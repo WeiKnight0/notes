@@ -41,12 +41,15 @@ test('standalone directories cover every note with valid routes under both site 
 test('directories render aligned modules without duplicate numbering and retain prose', () => {
   const home = renderDirectory(directoryPages.find((page) => !page.route), notes, '/notes/');
   assert.equal(collect(home, 'svg', 'aria-labelledby').length, 0);
-  assert.equal(collect(home, 'section', 'class').filter((value) => value === 'domain-section').length, 3);
+  assert.equal(collect(home, 'section', 'class').filter((value) => value === 'domain-section').length, 4);
   assert.deepEqual(
     collect(home, 'a', 'href').filter((href) => href?.startsWith('#')),
-    ['#cs-fundamentals', '#artificial-intelligence', '#development-practice'],
+    ['#cs-fundamentals', '#artificial-intelligence', '#development-practice', '#interview-prep'],
   );
-  assert.equal(collect(home, 'a', 'class').filter((value) => value?.includes('subject-card')).length, 14);
+  assert.equal(collect(home, 'a', 'class').filter((value) => value?.includes('subject-card')).length, 15);
+  assert.ok(home.includes('面试八股'));
+  assert.ok(home.includes('/notes/Interview/Database/'));
+  assert.ok(!home.includes('domain-empty'));
   assert.ok(home.includes('AI 工具与项目'));
   assert.ok(home.includes('/notes/algorithm-templates/'));
   assert.ok(!home.includes('domain-overview-link'));

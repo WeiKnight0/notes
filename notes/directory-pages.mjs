@@ -7,6 +7,7 @@ import subject5 from './content/CSAPP/directory.mjs';
 import subject6 from './content/C-Language/directory.mjs';
 import { aiSubjects } from './content/AI/directory.mjs';
 import subject9 from './content/Development-Environment/directory.mjs';
+import interviewDatabase from './content/Interview/Database/directory.mjs';
 
 export const directoryPages = [
   home,
@@ -18,4 +19,5 @@ export const directoryPages = [
   subject6,
   ...aiSubjects,
   subject9,
+  interviewDatabase,
 ];
