@@ -59,6 +59,8 @@ export default {
         { "route": "Interview/Database" },
         { "route": "Interview/Python" },
         { "route": "Interview/Architecture" },
+        { "route": "Interview/Tools" },
+        { "route": "Interview/Testing" },
         { "route": "Interview/AI-Agent" }
       ]
     }

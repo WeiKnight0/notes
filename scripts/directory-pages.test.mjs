@@ -46,12 +46,14 @@ test('directories render aligned modules without duplicate numbering and retain 
     collect(home, 'a', 'href').filter((href) => href?.startsWith('#')),
     ['#cs-fundamentals', '#artificial-intelligence', '#development-practice', '#interview-prep'],
   );
-  assert.equal(collect(home, 'a', 'class').filter((value) => value?.includes('subject-card')).length, 19);
+  assert.equal(collect(home, 'a', 'class').filter((value) => value?.includes('subject-card')).length, 21);
   assert.ok(home.includes('面试八股'));
   assert.ok(home.includes('/notes/Interview/CS-Fundamentals/'));
   assert.ok(home.includes('/notes/Interview/Database/'));
   assert.ok(home.includes('/notes/Interview/Python/'));
   assert.ok(home.includes('/notes/Interview/Architecture/'));
+  assert.ok(home.includes('/notes/Interview/Tools/'));
+  assert.ok(home.includes('/notes/Interview/Testing/'));
   assert.ok(home.includes('/notes/Interview/AI-Agent/'));
   assert.ok(!home.includes('domain-empty'));
   assert.ok(home.includes('AI 工具与项目'));

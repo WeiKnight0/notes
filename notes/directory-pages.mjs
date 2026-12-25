@@ -12,6 +12,8 @@ import interviewCsFundamentals from './content/Interview/CS-Fundamentals/directo
 import interviewPython from './content/Interview/Python/directory.mjs';
 import interviewAiAgent from './content/Interview/AI-Agent/directory.mjs';
 import interviewArchitecture from './content/Interview/Architecture/directory.mjs';
+import interviewTools from './content/Interview/Tools/directory.mjs';
+import interviewTesting from './content/Interview/Testing/directory.mjs';
 
 export const directoryPages = [
   home,
@@ -28,4 +30,6 @@ export const directoryPages = [
   interviewPython,
   interviewAiAgent,
   interviewArchitecture,
+  interviewTools,
+  interviewTesting,
 ];
