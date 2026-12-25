@@ -58,6 +58,7 @@ export default {
         { "route": "Interview/CS-Fundamentals" },
         { "route": "Interview/Database" },
         { "route": "Interview/Python" },
+        { "route": "Interview/Architecture" },
         { "route": "Interview/AI-Agent" }
       ]
     }
