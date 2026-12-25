@@ -14,6 +14,9 @@ import interviewAiAgent from './content/Interview/AI-Agent/directory.mjs';
 import interviewArchitecture from './content/Interview/Architecture/directory.mjs';
 import interviewTools from './content/Interview/Tools/directory.mjs';
 import interviewTesting from './content/Interview/Testing/directory.mjs';
+import interviewCpp from './content/Interview/CPP/directory.mjs';
+import interviewGolang from './content/Interview/Golang/directory.mjs';
+import interviewJava from './content/Interview/Java/directory.mjs';
 
 export const directoryPages = [
   home,
@@ -32,4 +35,7 @@ export const directoryPages = [
   interviewArchitecture,
   interviewTools,
   interviewTesting,
+  interviewCpp,
+  interviewGolang,
+  interviewJava,
 ];

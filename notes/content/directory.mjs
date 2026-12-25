@@ -57,9 +57,12 @@ export default {
       "items": [
         { "route": "Interview/CS-Fundamentals" },
         { "route": "Interview/Database" },
-        { "route": "Interview/Python" },
         { "route": "Interview/Architecture" },
         { "route": "Interview/Tools" },
+        { "route": "Interview/Python" },
+        { "route": "Interview/CPP" },
+        { "route": "Interview/Golang" },
+        { "route": "Interview/Java" },
         { "route": "Interview/Testing" },
         { "route": "Interview/AI-Agent" }
       ]
